@@ -1,0 +1,56 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="display-5 fw-bold mb-2">Gestion des équipements</h1>
+      <p class="text-muted">Administrez tous les équipements de votre salle</p>
+    </div>
+    <button class="btn btn-primary" (click)="ajouterDonnees()">
+      <i class="bi bi-plus-circle me-2"></i>Ajouter donner
+    </button>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4" *ngFor="let item of equipment">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-start mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+              <i class="bi bi-cpu fs-4 text-primary"></i>
+            </div>
+            <div class="flex-grow-1">
+              <h5 class="mb-1 fw-bold">{{ item.name }}</h5>
+              <p class="text-muted mb-2 small">
+                <i class="bi bi-tag me-1"></i>{{ item.type }}
+              </p>
+              <p class="mb-2 small">
+                <i class="bi bi-geo-alt me-1"></i>{{ item.location }}
+              </p>
+              <span class="badge" 
+                    [class.bg-success]="item.status === 'available'"
+                    [class.bg-warning]="item.status === 'maintenance'"
+                    [class.bg-danger]="item.status === 'out_of_order'">
+                {{ getStatusLabel(item.status) }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-0">
+          <button class="btn btn-sm btn-outline-primary me-2" (click)="afficherDonnees(item)">
+            <i class="bi bi-eye"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-secondary" (click)="modifierDonnees(item)">
+            <i class="bi bi-pencil"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="equipment.length === 0" class="text-center py-5">
+    <div class="bg-light rounded-circle p-4 d-inline-block mb-3">
+      <i class="bi bi-cpu fs-1 text-muted"></i>
+    </div>
+    <p class="text-muted">Aucun équipement enregistré</p>
+  </div>
+</div>
+

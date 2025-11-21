@@ -1,0 +1,208 @@
+<div class="d-flex flex-column vh-100">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm" *ngIf="currentUser">
+    <div class="container-fluid">
+      <button class="btn btn-outline-light me-3" (click)="toggleMenu()" type="button">
+        <i class="bi bi-list"></i>
+      </button>
+      <a class="navbar-brand fw-bold" [routerLink]="getDashboardRoute()">
+        <i class="bi bi-activity me-2"></i>Gymly
+      </a>
+      <div class="ms-auto d-flex align-items-center">
+        <div class="dropdown me-3">
+          <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle me-2"></i>
+            {{ currentUser.firstName }} {{ currentUser.lastName }}
+            <span class="badge bg-light text-primary ms-2">{{ getRoleLabel() }}</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" [routerLink]="['/user/profile']"><i class="bi bi-person me-2"></i>Profil</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" (click)="logout()"><i class="bi bi-box-arrow-right me-2"></i>Déconnexion</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Overlay -->
+  <div class="sidebar-overlay" [class.show]="isMenuOpen" (click)="toggleMenu()" *ngIf="currentUser"></div>
+
+  <div class="d-flex flex-grow-1 overflow-hidden">
+    <!-- Sidebar -->
+    <aside [class.show]="isMenuOpen" *ngIf="currentUser">
+      <nav class="nav flex-column">
+        <ng-container [ngSwitch]="currentUser.role">
+          <!-- Director Navigation -->
+          <ng-container *ngSwitchCase="'director'">
+            <a [routerLink]="['/director/dashboard']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-grid me-2"></i>Tableau de bord
+            </a>
+            <a [routerLink]="['/director/subscriptions']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-file-earmark-text me-2"></i>Abonnements
+            </a>
+            <a [routerLink]="['/director/revenue']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-currency-dollar me-2"></i>Revenus
+            </a>
+            <a [routerLink]="['/director/statistics']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-bar-chart me-2"></i>Statistiques
+            </a>
+            <a [routerLink]="['/director/coaches']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-person-badge me-2"></i>Coachs
+            </a>
+            <a [routerLink]="['/director/equipment']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-cpu me-2"></i>Équipements
+            </a>
+            <a [routerLink]="['/director/entries']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-door-open me-2"></i>Entrées/Sorties
+            </a>
+          </ng-container>
+
+          <!-- Coach Navigation -->
+          <ng-container *ngSwitchCase="'coach'">
+            <a [routerLink]="['/coach/dashboard']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-grid me-2"></i>Tableau de bord
+            </a>
+            <a [routerLink]="['/coach/sessions']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-calendar-check me-2"></i>Mes séances
+            </a>
+            <a [routerLink]="['/coach/programs']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-file-earmark-text me-2"></i>Programmes
+            </a>
+            <a [routerLink]="['/coach/clients']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-people me-2"></i>Clients
+            </a>
+            <a [routerLink]="['/coach/availability']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-clock me-2"></i>Disponibilités
+            </a>
+            <a [routerLink]="['/coach/chat']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-chat-dots me-2"></i>Messages
+            </a>
+          </ng-container>
+
+          <!-- User Navigation -->
+          <ng-container *ngSwitchDefault>
+            <a [routerLink]="['/user/dashboard']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-grid me-2"></i>Tableau de bord
+            </a>
+            <a [routerLink]="['/user/subscription']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-credit-card me-2"></i>Mon abonnement
+            </a>
+            <a [routerLink]="['/user/schedule']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-calendar me-2"></i>Planning
+            </a>
+            <a [routerLink]="['/user/bookings']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-bookmark me-2"></i>Mes réservations
+            </a>
+            <a [routerLink]="['/user/progress']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-graph-up me-2"></i>Progression
+            </a>
+            <a [routerLink]="['/user/programs']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-file-earmark-text me-2"></i>Programmes
+            </a>
+            <a [routerLink]="['/user/chat']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-chat-dots me-2"></i>Chat avec coach
+            </a>
+            <a [routerLink]="['/user/profile']" routerLinkActive="active" class="nav-link rounded mb-2">
+              <i class="bi bi-person me-2"></i>Mon profil
+            </a>
+          </ng-container>
+        </ng-container>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 overflow-auto">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <!-- Sidebar Overlay for Mobile -->
+  <div class="offcanvas offcanvas-start" [class.show]="isMenuOpen" tabindex="-1" id="sidebarOffcanvas" *ngIf="currentUser">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Menu</h5>
+      <button type="button" class="btn-close" (click)="toggleMenu()"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav class="nav flex-column">
+        <ng-container [ngSwitch]="currentUser.role">
+          <!-- Director Navigation -->
+          <ng-container *ngSwitchCase="'director'">
+            <a [routerLink]="['/director/dashboard']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-grid me-2"></i>Tableau de bord
+            </a>
+            <a [routerLink]="['/director/subscriptions']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-file-earmark-text me-2"></i>Abonnements
+            </a>
+            <a [routerLink]="['/director/revenue']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-currency-dollar me-2"></i>Revenus
+            </a>
+            <a [routerLink]="['/director/statistics']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-bar-chart me-2"></i>Statistiques
+            </a>
+            <a [routerLink]="['/director/coaches']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-person-badge me-2"></i>Coachs
+            </a>
+            <a [routerLink]="['/director/equipment']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-cpu me-2"></i>Équipements
+            </a>
+            <a [routerLink]="['/director/entries']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-door-open me-2"></i>Entrées/Sorties
+            </a>
+          </ng-container>
+
+          <!-- Coach Navigation -->
+          <ng-container *ngSwitchCase="'coach'">
+            <a [routerLink]="['/coach/dashboard']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-grid me-2"></i>Tableau de bord
+            </a>
+            <a [routerLink]="['/coach/sessions']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-calendar-check me-2"></i>Mes séances
+            </a>
+            <a [routerLink]="['/coach/programs']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-file-earmark-text me-2"></i>Programmes
+            </a>
+            <a [routerLink]="['/coach/clients']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-people me-2"></i>Clients
+            </a>
+            <a [routerLink]="['/coach/availability']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-clock me-2"></i>Disponibilités
+            </a>
+            <a [routerLink]="['/coach/chat']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-chat-dots me-2"></i>Messages
+            </a>
+          </ng-container>
+
+          <!-- User Navigation -->
+          <ng-container *ngSwitchDefault>
+            <a [routerLink]="['/user/dashboard']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-grid me-2"></i>Tableau de bord
+            </a>
+            <a [routerLink]="['/user/subscription']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-credit-card me-2"></i>Mon abonnement
+            </a>
+            <a [routerLink]="['/user/schedule']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-calendar me-2"></i>Planning
+            </a>
+            <a [routerLink]="['/user/bookings']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-bookmark me-2"></i>Mes réservations
+            </a>
+            <a [routerLink]="['/user/progress']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-graph-up me-2"></i>Progression
+            </a>
+            <a [routerLink]="['/user/programs']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-file-earmark-text me-2"></i>Programmes
+            </a>
+            <a [routerLink]="['/user/chat']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-chat-dots me-2"></i>Chat avec coach
+            </a>
+            <a [routerLink]="['/user/profile']" routerLinkActive="active" class="nav-link rounded mb-2" (click)="toggleMenu()">
+              <i class="bi bi-person me-2"></i>Mon profil
+            </a>
+          </ng-container>
+        </ng-container>
+      </nav>
+    </div>
+  </div>
+</div>
+

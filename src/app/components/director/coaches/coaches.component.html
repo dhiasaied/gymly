@@ -1,0 +1,70 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="display-5 fw-bold mb-2">Gestion des coachs</h1>
+      <p class="text-muted">Supervisez et gérez tous les coachs de votre salle</p>
+    </div>
+    <button class="btn btn-primary" (click)="ajouterDonnees()">
+      <i class="bi bi-plus-circle me-2"></i>Ajouter donner
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <div class="row g-4" *ngIf="!loading && coaches.length > 0">
+    <div class="col-md-6 col-lg-4" *ngFor="let coach of coaches">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+              <i class="bi bi-person-badge fs-4 text-primary"></i>
+            </div>
+            <div>
+              <h5 class="mb-0 fw-bold">{{ coach.firstName }} {{ coach.lastName }}</h5>
+              <p class="text-muted mb-0 small">{{ coach.email }}</p>
+            </div>
+          </div>
+          <div class="mb-3" *ngIf="coach.disciplines.length > 0">
+            <span class="badge bg-info me-2" *ngFor="let discipline of coach.disciplines.slice(0, 2)">{{ discipline }}</span>
+            <span class="badge bg-secondary" *ngIf="coach.disciplines.length > 2">+{{ coach.disciplines.length - 2 }}</span>
+          </div>
+          <div class="mb-3" *ngIf="coach.disciplines.length === 0">
+            <span class="badge bg-secondary">Aucune discipline</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <div>
+              <small class="text-muted d-block">Séances</small>
+              <strong>{{ coach.sessionsCount }}</strong>
+            </div>
+            <div>
+              <small class="text-muted d-block">Clients</small>
+              <strong>{{ coach.clientsCount }}</strong>
+            </div>
+            <div>
+              <small class="text-muted d-block">Note</small>
+              <strong>{{ coach.rating }}/5</strong>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-0">
+          <button class="btn btn-sm btn-outline-primary me-2" (click)="afficherDonnees(coach)">
+            <i class="bi bi-eye"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-secondary" (click)="modifierDonnees(coach)">
+            <i class="bi bi-pencil"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-4" *ngIf="!loading && coaches.length === 0">
+    <p class="text-muted">Aucun coach enregistré pour le moment</p>
+  </div>
+</div>
+
+

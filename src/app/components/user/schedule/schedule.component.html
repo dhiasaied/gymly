@@ -1,0 +1,61 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="display-5 fw-bold mb-2">Planning</h1>
+      <p class="text-muted">Consultez et réservez vos séances d'entraînement</p>
+    </div>
+    <div class="btn-group" role="group">
+      <button class="btn btn-outline-primary active">
+        <i class="bi bi-calendar-week me-1"></i>Semaine
+      </button>
+      <button class="btn btn-outline-primary">
+        <i class="bi bi-calendar-month me-1"></i>Mois
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4" *ngFor="let session of sessions">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <h5 class="fw-bold mb-1">{{ session.discipline }}</h5>
+              <span class="badge bg-primary">{{ session.type }}</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <p class="mb-2">
+              <i class="bi bi-person-badge text-primary me-2"></i>
+              <strong>Coach:</strong> {{ session.coachName }}
+            </p>
+            <p class="mb-2">
+              <i class="bi bi-calendar text-info me-2"></i>
+              <strong>Date:</strong> {{ session.date | date:'short' }}
+            </p>
+            <p class="mb-0">
+              <i class="bi bi-clock text-success me-2"></i>
+              <strong>Heure:</strong> {{ session.startTime }} - {{ session.endTime }}
+            </p>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-0">
+          <button class="btn btn-primary w-100" *ngIf="!session.isBooked" (click)="bookSession(session.id)">
+            <i class="bi bi-bookmark me-2"></i>Réserver
+          </button>
+          <button class="btn btn-success w-100" *ngIf="session.isBooked" disabled>
+            <i class="bi bi-check-circle me-2"></i>Réservé
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="sessions.length === 0" class="text-center py-5">
+    <div class="bg-light rounded-circle p-4 d-inline-block mb-3">
+      <i class="bi bi-calendar-x fs-1 text-muted"></i>
+    </div>
+    <p class="text-muted">Aucune séance disponible pour le moment</p>
+  </div>
+</div>
+

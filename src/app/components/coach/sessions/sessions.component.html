@@ -1,0 +1,68 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="display-5 fw-bold mb-2">Mes séances</h1>
+      <p class="text-muted">Gérez toutes vos séances d'entraînement</p>
+    </div>
+    <button class="btn btn-primary" (click)="ajouterDonnees()">
+      <i class="bi bi-plus-circle me-2"></i>Ajouter donner
+    </button>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4" *ngFor="let session of sessions">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <h5 class="fw-bold mb-1">{{ session.discipline }}</h5>
+              <span class="badge bg-primary">{{ session.type }}</span>
+            </div>
+            <div class="dropdown">
+              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" [id]="'dropdownMenuButton' + session.id" data-bs-toggle="dropdown" [attr.aria-expanded]="false">
+                <i class="bi bi-three-dots"></i>
+              </button>
+              <ul class="dropdown-menu" [attr.aria-labelledby]="'dropdownMenuButton' + session.id">
+                <li><a class="dropdown-item" (click)="editSession(session)"><i class="bi bi-pencil me-2"></i>Modifier</a></li>
+                <li><a class="dropdown-item text-danger" (click)="deleteSession(session)"><i class="bi bi-trash me-2"></i>Supprimer</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="mb-3">
+            <p class="mb-2">
+              <i class="bi bi-calendar text-primary me-2"></i>
+              <strong>Date:</strong> {{ session.date | date:'short' }}
+            </p>
+            <p class="mb-2">
+              <i class="bi bi-clock text-info me-2"></i>
+              <strong>Heure:</strong> {{ session.startTime }} - {{ session.endTime }}
+            </p>
+            <p class="mb-0" *ngIf="session.userName">
+              <i class="bi bi-person text-success me-2"></i>
+              <strong>Client:</strong> {{ session.userName }}
+            </p>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-0">
+          <button class="btn btn-sm btn-outline-primary me-2" (click)="afficherDonnees(session)">
+            <i class="bi bi-eye"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-secondary" (click)="modifierDonnees(session)">
+            <i class="bi bi-pencil"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="sessions.length === 0" class="text-center py-5">
+    <div class="bg-light rounded-circle p-4 d-inline-block mb-3">
+      <i class="bi bi-calendar-x fs-1 text-muted"></i>
+    </div>
+    <p class="text-muted">Aucune séance enregistrée</p>
+    <button class="btn btn-primary" (click)="ajouterDonnees()">
+      <i class="bi bi-plus-circle me-2"></i>Ajouter donner
+    </button>
+  </div>
+</div>
+

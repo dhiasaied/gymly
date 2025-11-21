@@ -1,0 +1,146 @@
+<div class="container-fluid py-4">
+  <div class="mb-4">
+    <h1 class="display-5 fw-bold mb-2">Bienvenue, {{ user?.firstName }} {{ user?.lastName }}</h1>
+    <p class="text-muted">Vue d'ensemble de votre activité</p>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <div class="flex-shrink-0">
+              <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-calendar-check fs-3 text-primary"></i>
+              </div>
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <h6 class="text-muted mb-1">Réservations</h6>
+              <h3 class="mb-0 fw-bold">0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <div class="flex-shrink-0">
+              <div class="bg-success bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-file-earmark-text fs-3 text-success"></i>
+              </div>
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <h6 class="text-muted mb-1">Programmes</h6>
+              <h3 class="mb-0 fw-bold">0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <div class="flex-shrink-0">
+              <div class="bg-info bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-graph-up fs-3 text-info"></i>
+              </div>
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <h6 class="text-muted mb-1">Progression</h6>
+              <h3 class="mb-0 fw-bold">0%</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <div class="flex-shrink-0">
+              <div class="bg-warning bg-opacity-10 rounded-circle p-3">
+                <i class="bi bi-chat-dots fs-3 text-warning"></i>
+              </div>
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <h6 class="text-muted mb-1">Messages</h6>
+              <h3 class="mb-0 fw-bold">0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm mb-4" *ngIf="subscription">
+        <div class="card-header bg-white border-0 py-3">
+          <h5 class="mb-0 fw-bold">Mon abonnement</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <p class="text-muted mb-1">Type</p>
+              <h6 class="fw-bold">{{ subscription.type }}</h6>
+            </div>
+            <div class="col-md-6 mb-3">
+              <p class="text-muted mb-1">Discipline</p>
+              <span class="badge bg-info">{{ subscription.discipline }}</span>
+            </div>
+            <div class="col-md-6 mb-3">
+              <p class="text-muted mb-1">Date d'expiration</p>
+              <h6 class="fw-bold">{{ subscription.endDate | date:'short' }}</h6>
+            </div>
+            <div class="col-md-6 mb-3">
+              <p class="text-muted mb-1">Statut</p>
+              <span class="badge bg-success" *ngIf="subscription.isActive">Actif</span>
+              <span class="badge bg-danger" *ngIf="!subscription.isActive">Inactif</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 py-3">
+          <h5 class="mb-0 fw-bold">Prochaines séances</h5>
+        </div>
+        <div class="card-body">
+          <p class="text-muted text-center py-3">Aucune séance à venir</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 py-3">
+          <h5 class="mb-0 fw-bold">Actions rapides</h5>
+        </div>
+        <div class="card-body">
+          <a routerLink="/user/schedule" class="btn btn-outline-primary w-100 mb-2">
+            <i class="bi bi-calendar me-2"></i>Voir le planning
+          </a>
+          <a routerLink="/user/bookings" class="btn btn-outline-success w-100 mb-2">
+            <i class="bi bi-bookmark me-2"></i>Mes réservations
+          </a>
+          <a routerLink="/user/progress" class="btn btn-outline-info w-100 mb-2">
+            <i class="bi bi-graph-up me-2"></i>Ma progression
+          </a>
+          <a routerLink="/user/programs" class="btn btn-outline-warning w-100 mb-2">
+            <i class="bi bi-file-earmark-text me-2"></i>Mes programmes
+          </a>
+          <a routerLink="/user/subscription" class="btn btn-outline-secondary w-100">
+            <i class="bi bi-credit-card me-2"></i>Mon abonnement
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

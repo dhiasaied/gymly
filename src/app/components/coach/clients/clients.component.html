@@ -1,0 +1,110 @@
+<div class="container-fluid py-4">
+  <div class="mb-4">
+    <h1 class="display-5 fw-bold mb-2">Mes clients</h1>
+    <p class="text-muted">Gérez et suivez tous vos clients</p>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+              <i class="bi bi-people fs-3 text-primary"></i>
+            </div>
+            <div>
+              <h6 class="text-muted mb-1">Total clients</h6>
+              <h3 class="mb-0 fw-bold">0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+              <i class="bi bi-check-circle fs-3 text-success"></i>
+            </div>
+            <div>
+              <h6 class="text-muted mb-1">Clients actifs</h6>
+              <h3 class="mb-0 fw-bold">0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+              <i class="bi bi-calendar-check fs-3 text-info"></i>
+            </div>
+            <div>
+              <h6 class="text-muted mb-1">Séances ce mois</h6>
+              <h3 class="mb-0 fw-bold">0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Client</th>
+              <th scope="col">CIN</th>
+              <th scope="col">Email</th>
+              <th scope="col">Téléphone</th>
+              <th scope="col">Séances</th>
+              <th scope="col">Statut</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let client of [1,2,3,4,5]">
+              <td>
+                <div class="d-flex align-items-center">
+                  <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2">
+                    <i class="bi bi-person text-primary"></i>
+                  </div>
+                  <strong>Nom Client</strong>
+                </div>
+              </td>
+              <td>AB123456</td>
+              <td>client&#64;example.com</td>
+              <td>+212600000000</td>
+              <td>
+                <span class="badge bg-info">0</span>
+              </td>
+              <td>
+                <span class="badge bg-success">Actif</span>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary me-2" (click)="afficherDonnees(client)">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-secondary" (click)="modifierDonnees(client)">
+                  <i class="bi bi-pencil"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <p class="text-muted">Aucun client assigné pour le moment</p>
+  </div>
+</div>
+

@@ -1,0 +1,45 @@
+<div class="container-fluid py-4">
+  <div class="mb-4">
+    <h1 class="display-5 fw-bold mb-2">Mes programmes</h1>
+    <p class="text-muted">Consultez vos programmes d'entraînement personnalisés</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4" *ngFor="let program of programs">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <h5 class="fw-bold mb-1">{{ program.name }}</h5>
+              <span class="badge bg-success">Actif</span>
+            </div>
+          </div>
+          <p class="text-muted mb-3">{{ program.description }}</p>
+          <div class="mb-3">
+            <small class="text-muted d-block mb-1">
+              <i class="bi bi-calendar-event me-1"></i>
+              <strong>Début:</strong> {{ program.startDate | date:'short' }}
+            </small>
+            <small class="text-muted d-block">
+              <i class="bi bi-calendar-check me-1"></i>
+              <strong>Fin:</strong> {{ program.endDate | date:'short' }}
+            </small>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-0">
+          <button class="btn btn-primary btn-sm w-100">
+            <i class="bi bi-eye me-1"></i>Voir les détails
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="programs.length === 0" class="text-center py-5">
+    <div class="bg-light rounded-circle p-4 d-inline-block mb-3">
+      <i class="bi bi-file-earmark-text fs-1 text-muted"></i>
+    </div>
+    <p class="text-muted">Aucun programme assigné pour le moment</p>
+  </div>
+</div>
+

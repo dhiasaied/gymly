@@ -1,0 +1,511 @@
+@import 'styles/variables.scss';
+
+.login-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.animated-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+// Geometric Shapes
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 20s infinite ease-in-out, pulse 8s infinite ease-in-out;
+  filter: blur(1px);
+  
+  &.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: #4f46e5;
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s, 0s;
+    animation-duration: 25s, 6s;
+    box-shadow: 0 0 60px rgba(79, 70, 229, 0.3);
+  }
+  
+  &.shape-2 {
+    width: 200px;
+    height: 200px;
+    background: #ec4899;
+    top: 60%;
+    right: 10%;
+    animation-delay: 2s, 1s;
+    animation-duration: 30s, 7s;
+    border-radius: 20%;
+    transform: rotate(45deg);
+    box-shadow: 0 0 50px rgba(236, 72, 153, 0.3);
+  }
+  
+  &.shape-3 {
+    width: 150px;
+    height: 150px;
+    background: #10b981;
+    bottom: 15%;
+    left: 15%;
+    animation-delay: 4s, 2s;
+    animation-duration: 22s, 5s;
+    border-radius: 30%;
+    transform: rotate(30deg);
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.3);
+  }
+  
+  &.shape-4 {
+    width: 250px;
+    height: 250px;
+    background: #f59e0b;
+    top: 30%;
+    right: 20%;
+    animation-delay: 1s, 0.5s;
+    animation-duration: 28s, 6.5s;
+    border-radius: 40%;
+    box-shadow: 0 0 55px rgba(245, 158, 11, 0.3);
+  }
+  
+  &.shape-5 {
+    width: 180px;
+    height: 180px;
+    background: #8b5cf6;
+    bottom: 25%;
+    right: 5%;
+    animation-delay: 3s, 1.5s;
+    animation-duration: 26s, 7.5s;
+    border-radius: 15%;
+    transform: rotate(60deg);
+    box-shadow: 0 0 45px rgba(139, 92, 246, 0.3);
+  }
+  
+  &.shape-6 {
+    width: 120px;
+    height: 120px;
+    background: #06b6d4;
+    top: 50%;
+    left: 8%;
+    animation-delay: 5s, 2.5s;
+    animation-duration: 24s, 5.5s;
+    border-radius: 25%;
+    transform: rotate(45deg);
+    box-shadow: 0 0 35px rgba(6, 182, 212, 0.3);
+  }
+  
+  &.shape-7 {
+    width: 220px;
+    height: 220px;
+    background: #ef4444;
+    top: 5%;
+    right: 30%;
+    animation-delay: 1.5s, 0.75s;
+    animation-duration: 27s, 6.2s;
+    border-radius: 35%;
+    box-shadow: 0 0 52px rgba(239, 68, 68, 0.3);
+  }
+  
+  &.shape-8 {
+    width: 160px;
+    height: 160px;
+    background: #14b8a6;
+    bottom: 10%;
+    left: 25%;
+    animation-delay: 3.5s, 1.75s;
+    animation-duration: 29s, 7.2s;
+    border-radius: 20%;
+    transform: rotate(75deg);
+    box-shadow: 0 0 42px rgba(20, 184, 166, 0.3);
+  }
+}
+
+// Floating Particles
+.particle {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: particleFloat 15s infinite ease-in-out, twinkle 3s infinite ease-in-out;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  
+  &.particle-1 {
+    width: 8px;
+    height: 8px;
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s, 0s;
+    animation-duration: 18s, 2.5s;
+  }
+  
+  &.particle-2 {
+    width: 12px;
+    height: 12px;
+    top: 40%;
+    right: 15%;
+    animation-delay: 2s, 0.5s;
+    animation-duration: 20s, 3s;
+  }
+  
+  &.particle-3 {
+    width: 6px;
+    height: 6px;
+    bottom: 30%;
+    left: 20%;
+    animation-delay: 4s, 1s;
+    animation-duration: 16s, 2.8s;
+  }
+  
+  &.particle-4 {
+    width: 10px;
+    height: 10px;
+    top: 60%;
+    left: 5%;
+    animation-delay: 1s, 0.25s;
+    animation-duration: 19s, 3.2s;
+  }
+  
+  &.particle-5 {
+    width: 14px;
+    height: 14px;
+    bottom: 20%;
+    right: 25%;
+    animation-delay: 3s, 0.75s;
+    animation-duration: 17s, 2.7s;
+  }
+  
+  &.particle-6 {
+    width: 7px;
+    height: 7px;
+    top: 15%;
+    right: 40%;
+    animation-delay: 5s, 1.25s;
+    animation-duration: 21s, 3.1s;
+  }
+  
+  &.particle-7 {
+    width: 9px;
+    height: 9px;
+    bottom: 50%;
+    left: 12%;
+    animation-delay: 2.5s, 0.6s;
+    animation-duration: 18s, 2.9s;
+  }
+  
+  &.particle-8 {
+    width: 11px;
+    height: 11px;
+    top: 35%;
+    right: 8%;
+    animation-delay: 4.5s, 1.1s;
+    animation-duration: 19s, 3.3s;
+  }
+  
+  &.particle-9 {
+    width: 5px;
+    height: 5px;
+    bottom: 15%;
+    left: 35%;
+    animation-delay: 1.5s, 0.4s;
+    animation-duration: 22s, 2.6s;
+  }
+  
+  &.particle-10 {
+    width: 13px;
+    height: 13px;
+    top: 70%;
+    right: 30%;
+    animation-delay: 3.5s, 0.9s;
+    animation-duration: 20s, 3.4s;
+  }
+}
+
+// Animated Lines
+.line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+  animation: lineMove 25s infinite linear;
+  
+  &.line-1 {
+    width: 2px;
+    height: 200px;
+    top: 0;
+    left: 20%;
+    animation-delay: 0s;
+    animation-duration: 30s;
+    transform: rotate(45deg);
+  }
+  
+  &.line-2 {
+    width: 2px;
+    height: 150px;
+    bottom: 0;
+    right: 30%;
+    animation-delay: 10s;
+    animation-duration: 28s;
+    transform: rotate(-45deg);
+  }
+  
+  &.line-3 {
+    width: 2px;
+    height: 180px;
+    top: 50%;
+    left: 50%;
+    animation-delay: 5s;
+    animation-duration: 32s;
+    transform: rotate(90deg);
+  }
+}
+
+// Animations
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(50px, -50px) rotate(90deg);
+  }
+  50% {
+    transform: translate(-30px, 30px) rotate(180deg);
+  }
+  75% {
+    transform: translate(40px, 40px) rotate(270deg);
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(30px, -40px) scale(1.2);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-20px, 30px) scale(0.8);
+    opacity: 0.2;
+  }
+  75% {
+    transform: translate(40px, 20px) scale(1.1);
+    opacity: 0.4;
+  }
+}
+
+@keyframes lineMove {
+  0% {
+    transform: translateY(0) rotate(45deg);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translateY(-100px) rotate(45deg);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(0) rotate(45deg);
+    opacity: 0.1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.25;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.3);
+  }
+}
+
+.login-card {
+  position: relative;
+  z-index: 10;
+  background: var(--bg-primary);
+  backdrop-filter: blur(20px);
+  border: 2px solid var(--border-color);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-2xl);
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--primary-color);
+  }
+  
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-2xl), 0 0 40px rgba(99, 102, 241, 0.2);
+    border-color: var(--primary-color);
+  }
+}
+
+.auth-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-2xl);
+  padding: 3.5rem;
+  width: 100%;
+  max-width: 480px;
+  border: 2px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 1;
+
+  h1 {
+    color: var(--primary-color);
+    font-size: 2.75rem;
+    margin-bottom: 0.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    font-weight: 400;
+  }
+}
+
+.auth-form {
+  .form-group {
+    margin-bottom: 1.5rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      font-size: 1rem;
+      transition: all var(--transition-base);
+      background: var(--bg-secondary);
+
+      &:focus {
+        outline: none;
+        border-color: var(--border-focus);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        background: var(--bg-primary);
+      }
+
+      &:hover:not(:focus) {
+        border-color: var(--border-hover);
+      }
+    }
+  }
+
+  .error-message {
+    background: var(--error-bg);
+    color: var(--error-color);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 0.875rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &.btn-primary {
+      background: var(--primary-color);
+      color: var(--text-inverse);
+      box-shadow: var(--shadow-md);
+      font-weight: 700;
+      letter-spacing: 0.025em;
+
+      &:hover:not(:disabled) {
+        background: var(--primary-hover);
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-colored);
+      }
+
+      &:active:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+    }
+  }
+
+  .auth-links {
+    margin-top: 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .link {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: var(--primary-hover);
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
