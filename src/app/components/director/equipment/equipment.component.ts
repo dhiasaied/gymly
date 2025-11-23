@@ -27,6 +27,60 @@ export class DirectorEquipmentComponent implements OnInit {
     return statusMap[status] || status;
   }
 
+  getEquipmentIcon(item: Equipment): string {
+    const name = item.name.toLowerCase();
+    const type = item.type.toLowerCase();
+    
+    // Cardio equipment
+    if (name.includes('tapis') || name.includes('course') || name.includes('treadmill')) {
+      return 'bi-speedometer2';
+    }
+    if (name.includes('vélo') || name.includes('bike') || name.includes('spinning') || name.includes('elliptique')) {
+      return 'bi-bicycle';
+    }
+    if (name.includes('rameur') || name.includes('rowing')) {
+      return 'bi-arrow-left-right';
+    }
+    if (name.includes('stepper') || name.includes('escalier')) {
+      return 'bi-arrow-up';
+    }
+    
+    // Strength equipment
+    if (name.includes('haltère') || name.includes('dumbbell') || name.includes('kettlebell')) {
+      return 'bi-circle';
+    }
+    if (name.includes('presse') || name.includes('press') || name.includes('machine')) {
+      return 'bi-gear';
+    }
+    if (name.includes('barre') || name.includes('bar')) {
+      return 'bi-dash-lg';
+    }
+    if (name.includes('banc') || name.includes('bench')) {
+      return 'bi-square';
+    }
+    
+    // Accessories
+    if (name.includes('tapis') && name.includes('yoga')) {
+      return 'bi-circle-square';
+    }
+    if (name.includes('ballon') || name.includes('ball')) {
+      return 'bi-circle-fill';
+    }
+    
+    // Default based on type
+    if (type.includes('cardio')) {
+      return 'bi-heart-pulse';
+    }
+    if (type.includes('musculation') || type.includes('strength')) {
+      return 'bi-lightning-charge';
+    }
+    if (type.includes('accessoire')) {
+      return 'bi-box';
+    }
+    
+    return 'bi-activity';
+  }
+
   afficherDonnees(item: Equipment): void {
     Swal.fire({
       title: 'Afficher donner',

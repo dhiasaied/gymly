@@ -13,6 +13,7 @@ import { DirectorStatisticsComponent } from './components/director/statistics/st
 import { DirectorCoachesComponent } from './components/director/coaches/coaches.component';
 import { DirectorEquipmentComponent } from './components/director/equipment/equipment.component';
 import { DirectorEntriesComponent } from './components/director/entries/entries.component';
+import { DirectorProfileComponent } from './components/director/profile/profile.component';
 import { UserDashboardComponent } from './components/user/dashboard/dashboard.component';
 import { UserSubscriptionComponent } from './components/user/subscription/subscription.component';
 import { UserScheduleComponent } from './components/user/schedule/schedule.component';
@@ -27,6 +28,7 @@ import { CoachProgramsComponent } from './components/coach/programs/programs.com
 import { CoachClientsComponent } from './components/coach/clients/clients.component';
 import { CoachAvailabilityComponent } from './components/coach/availability/availability.component';
 import { CoachChatComponent } from './components/coach/chat/chat.component';
+import { CoachProfileComponent } from './components/coach/profile/profile.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -48,7 +50,8 @@ const routes: Routes = [
       { path: 'statistics', component: DirectorStatisticsComponent },
       { path: 'coaches', component: DirectorCoachesComponent },
       { path: 'equipment', component: DirectorEquipmentComponent },
-      { path: 'entries', component: DirectorEntriesComponent }
+      { path: 'entries', component: DirectorEntriesComponent },
+      { path: 'profile', component: DirectorProfileComponent }
     ]
   },
   
@@ -84,7 +87,8 @@ const routes: Routes = [
       { path: 'programs', component: CoachProgramsComponent },
       { path: 'clients', component: CoachClientsComponent },
       { path: 'availability', component: CoachAvailabilityComponent },
-      { path: 'chat', component: CoachChatComponent }
+      { path: 'chat', component: CoachChatComponent },
+      { path: 'profile', component: CoachProfileComponent }
     ]
   }
 ];

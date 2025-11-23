@@ -1,123 +1,136 @@
-<div class="container-fluid py-4">
-  <div class="mb-4">
-    <h1 class="display-5 fw-bold mb-2">Entrées et sorties</h1>
-    <p class="text-muted">Suivez toutes les entrées et sorties de votre salle</p>
-  </div>
-
-  <div class="row g-4 mb-4">
-    <div class="col-md-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
-              <i class="bi bi-door-open fs-3 text-success"></i>
-            </div>
-            <div>
-              <h6 class="text-muted mb-1">Entrées aujourd'hui</h6>
-              <h3 class="mb-0 fw-bold">0</h3>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
-              <i class="bi bi-people fs-3 text-info"></i>
-            </div>
-            <div>
-              <h6 class="text-muted mb-1">Présents actuellement</h6>
-              <h3 class="mb-0 fw-bold">0</h3>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
-              <i class="bi bi-exclamation-triangle fs-3 text-warning"></i>
-            </div>
-            <div>
-              <h6 class="text-muted mb-1">Accès refusés</h6>
-              <h3 class="mb-0 fw-bold">0</h3>
-            </div>
-          </div>
-        </div>
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Entrées et sorties</h1>
+        <p class="page-subtitle">Suivez toutes les entrées et sorties de votre salle</p>
       </div>
     </div>
   </div>
 
-  <div class="card border-0 shadow-sm">
-    <div class="card-body p-0">
-      <div class="table-responsive">
-        <table class="table table-hover mb-0">
-          <thead class="table-light">
-            <tr>
-              <th scope="col">Utilisateur</th>
-              <th scope="col">CIN</th>
-              <th scope="col">Date entrée</th>
-              <th scope="col">Date sortie</th>
-              <th scope="col">Accès</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let log of entryLogs">
-              <td>
-                <div class="d-flex align-items-center">
-                  <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2">
-                    <i class="bi bi-person text-primary"></i>
-                  </div>
-                  <strong>{{ log.userName }}</strong>
+  <div class="stats-grid mb-4">
+    <div class="stat-card stat-success">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-door-open"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Entrées aujourd'hui</div>
+        <div class="stat-value">{{ todayEntries }}</div>
+        <div class="stat-trend">
+          <i class="bi bi-calendar-day"></i>
+          <span>Aujourd'hui</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-info">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-people"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Présents actuellement</div>
+        <div class="stat-value">{{ currentPresent }}</div>
+        <div class="stat-trend">
+          <i class="bi bi-person-check"></i>
+          <span>En salle</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-warning">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-exclamation-triangle"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Accès refusés</div>
+        <div class="stat-value">{{ deniedAccess }}</div>
+        <div class="stat-trend">
+          <i class="bi bi-x-circle"></i>
+          <span>Refusés</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <div class="table-header">
+      <h5 class="mb-0 fw-bold">Journal des entrées et sorties</h5>
+    </div>
+    <div class="table-wrapper">
+      <table class="entries-table">
+        <thead>
+          <tr>
+            <th>Utilisateur</th>
+            <th>CIN</th>
+            <th>Date entrée</th>
+            <th>Date sortie</th>
+            <th>Accès</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let log of entryLogs">
+            <td>
+              <div class="user-cell">
+                <div class="user-avatar">
+                  {{ log.userName.charAt(0) }}
                 </div>
-              </td>
-              <td>{{ log.userCin }}</td>
-              <td>
-                <i class="bi bi-arrow-right-circle text-success me-1"></i>
-                {{ log.entryDate | date:'short' }}
-              </td>
-              <td>
-                <span *ngIf="log.exitDate">
-                  <i class="bi bi-arrow-left-circle text-danger me-1"></i>
-                  {{ log.exitDate | date:'short' }}
-                </span>
-                <span *ngIf="!log.exitDate" class="badge bg-info">En cours</span>
-              </td>
-              <td>
-                <span class="badge" 
-                      [class.bg-success]="log.accessGranted"
-                      [class.bg-danger]="!log.accessGranted">
-                  <i class="bi" [class.bi-check-circle]="log.accessGranted" [class.bi-x-circle]="!log.accessGranted"></i>
-                  {{ log.accessGranted ? 'Autorisé' : 'Refusé' }}
-                </span>
-              </td>
-              <td>
-                <button class="btn btn-sm btn-outline-primary me-2" (click)="afficherDonnees(log)">
+                <strong>{{ log.userName }}</strong>
+              </div>
+            </td>
+            <td>{{ log.userCin }}</td>
+            <td>
+              <div class="date-cell entry">
+                <i class="bi bi-arrow-right-circle"></i>
+                <span>{{ log.entryDate | date:'short' }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="date-cell exit" *ngIf="log.exitDate">
+                <i class="bi bi-arrow-left-circle"></i>
+                <span>{{ log.exitDate | date:'short' }}</span>
+              </div>
+              <span *ngIf="!log.exitDate" class="badge-current">En cours</span>
+            </td>
+            <td>
+              <span class="access-badge" 
+                    [class.granted]="log.accessGranted"
+                    [class.denied]="!log.accessGranted">
+                <i class="bi" [class.bi-check-circle]="log.accessGranted" [class.bi-x-circle]="!log.accessGranted"></i>
+                {{ log.accessGranted ? 'Autorisé' : 'Refusé' }}
+              </span>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button class="btn-action btn-view" (click)="afficherDonnees(log)">
                   <i class="bi bi-eye"></i>
                 </button>
-                <button class="btn btn-sm btn-outline-secondary" (click)="modifierDonnees(log)">
+                <button class="btn-action btn-edit" (click)="modifierDonnees(log)">
                   <i class="bi bi-pencil"></i>
                 </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <div *ngIf="entryLogs.length === 0" class="text-center py-5">
-    <div class="bg-light rounded-circle p-4 d-inline-block mb-3">
-      <i class="bi bi-door-open fs-1 text-muted"></i>
+  <div *ngIf="entryLogs.length === 0" class="empty-state">
+    <div class="empty-icon">
+      <i class="bi bi-door-open"></i>
     </div>
-    <p class="text-muted">Aucune entrée enregistrée</p>
+    <h3>Aucune entrée enregistrée</h3>
+    <p class="text-muted">Aucune entrée n'a été enregistrée pour le moment</p>
   </div>
 </div>
 

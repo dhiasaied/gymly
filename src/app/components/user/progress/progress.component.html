@@ -1,73 +1,152 @@
-<div class="container-fluid py-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h1 class="display-5 fw-bold mb-2">Ma progression</h1>
-      <p class="text-muted">Suivez votre évolution et vos objectifs</p>
-    </div>
-    <button class="btn btn-primary">
-      <i class="bi bi-plus-circle me-2"></i>Ajouter une mesure
-    </button>
-  </div>
-
-  <div class="row g-4 mb-4">
-    <div class="col-md-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body text-center">
-          <div class="bg-primary bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
-            <i class="bi bi-speedometer2 fs-2 text-primary"></i>
-          </div>
-          <h3 class="fw-bold mb-1">0 kg</h3>
-          <p class="text-muted mb-0">Poids actuel</p>
-        </div>
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Ma progression</h1>
+        <p class="page-subtitle">Suivez votre évolution et vos objectifs</p>
       </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body text-center">
-          <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
-            <i class="bi bi-graph-up fs-2 text-success"></i>
-          </div>
-          <h3 class="fw-bold mb-1">0%</h3>
-          <p class="text-muted mb-0">Progression</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body text-center">
-          <div class="bg-info bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
-            <i class="bi bi-calendar-check fs-2 text-info"></i>
-          </div>
-          <h3 class="fw-bold mb-1">0</h3>
-          <p class="text-muted mb-0">Séances complétées</p>
-        </div>
-      </div>
+      <button class="btn-add" (click)="addMeasurement()">
+        <i class="bi bi-plus-circle me-2"></i>Ajouter une mesure
+      </button>
     </div>
   </div>
 
-  <div class="card border-0 shadow-sm">
-    <div class="card-header bg-white border-0 py-3">
+  <div class="stats-grid mb-4">
+    <div class="stat-card stat-primary">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-speedometer2"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Poids actuel</div>
+        <div class="stat-value">{{ currentWeight }} kg</div>
+        <div class="stat-trend">
+          <i class="bi bi-activity"></i>
+          <span>Dernière mesure</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-success">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-graph-up"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Progression</div>
+        <div class="stat-value">{{ progressPercentage }}%</div>
+        <div class="stat-trend">
+          <i class="bi bi-arrow-up"></i>
+          <span>Ce mois</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-info">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-calendar-check"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Séances complétées</div>
+        <div class="stat-value">{{ completedSessions }}</div>
+        <div class="stat-trend">
+          <i class="bi bi-check-circle"></i>
+          <span>Total</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-card mb-4">
+    <div class="card-header-custom">
+      <div class="header-icon-small">
+        <i class="bi bi-graph-up-arrow"></i>
+      </div>
       <h5 class="mb-0 fw-bold">Historique de progression</h5>
     </div>
-    <div class="card-body">
-      <div *ngFor="let p of progress" class="border-bottom pb-3 mb-3">
-        <div class="d-flex justify-content-between align-items-start">
-          <div>
-            <h6 class="fw-bold mb-2">
-              <i class="bi bi-calendar text-primary me-2"></i>{{ p.date | date:'short' }}
-            </h6>
-            <p class="mb-1" *ngIf="p.weight">
-              <i class="bi bi-speedometer2 text-success me-2"></i>
-              <strong>Poids:</strong> {{ p.weight }} kg
-            </p>
-            <p class="mb-0 text-muted" *ngIf="p.notes">{{ p.notes }}</p>
+    <div class="card-body-custom">
+      <div class="chart-container" *ngIf="progress.length > 0">
+        <canvas #progressChart></canvas>
+      </div>
+      <div *ngIf="progress.length > 0" class="progress-summary mt-4">
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="summary-label">Poids initial</div>
+            <div class="summary-value">{{ getInitialWeight() }} kg</div>
           </div>
-          <button class="btn btn-sm btn-outline-secondary">
-            <i class="bi bi-pencil"></i>
-          </button>
+          <div class="summary-item">
+            <div class="summary-label">Poids actuel</div>
+            <div class="summary-value">{{ currentWeight }} kg</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Évolution</div>
+            <div class="summary-value" [class.text-success]="progressPercentage < 0" [class.text-danger]="progressPercentage > 0">
+              {{ progressPercentage > 0 ? '+' : '' }}{{ progressPercentage }}%
+            </div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Total de mesures</div>
+            <div class="summary-value">{{ progress.length }}</div>
+          </div>
         </div>
+      </div>
+      <p *ngIf="progress.length === 0" class="text-muted text-center py-5">Aucune donnée de progression enregistrée. Ajoutez des mesures pour voir votre progression.</p>
+    </div>
+  </div>
+
+  <div class="dashboard-card">
+    <div class="card-header-custom">
+      <div class="header-icon-small">
+        <i class="bi bi-list-check"></i>
+      </div>
+      <h5 class="mb-0 fw-bold">Détails des mesures</h5>
+    </div>
+    <div class="card-body-custom">
+      <div *ngFor="let p of sortedProgress" class="progress-item">
+        <div class="progress-item-content">
+          <div class="progress-date">
+            <i class="bi bi-calendar"></i>
+            <strong>{{ p.date | date:'dd MMMM yyyy' }}</strong>
+          </div>
+          <div class="progress-metrics">
+            <div class="metric" *ngIf="p.weight">
+              <i class="bi bi-speedometer2"></i>
+              <span>Poids: <strong>{{ p.weight }} kg</strong></span>
+            </div>
+            <div class="metrics-grid" *ngIf="p.measurements">
+              <div class="metric-small" *ngIf="p.measurements.chest">
+                <i class="bi bi-heart"></i>
+                <span>Poitrine: <strong>{{ p.measurements.chest }} cm</strong></span>
+              </div>
+              <div class="metric-small" *ngIf="p.measurements.waist">
+                <i class="bi bi-dash-circle"></i>
+                <span>Taille: <strong>{{ p.measurements.waist }} cm</strong></span>
+              </div>
+              <div class="metric-small" *ngIf="p.measurements.hips">
+                <i class="bi bi-circle"></i>
+                <span>Hanches: <strong>{{ p.measurements.hips }} cm</strong></span>
+              </div>
+              <div class="metric-small" *ngIf="p.measurements.arms">
+                <i class="bi bi-arrow-left-right"></i>
+                <span>Bras: <strong>{{ p.measurements.arms }} cm</strong></span>
+              </div>
+            </div>
+          </div>
+          <p class="progress-notes" *ngIf="p.notes">
+            <i class="bi bi-chat-left-text"></i>
+            {{ p.notes }}
+          </p>
+        </div>
+        <button class="btn-edit-item" title="Modifier">
+          <i class="bi bi-pencil"></i>
+        </button>
       </div>
       <p *ngIf="progress.length === 0" class="text-muted text-center py-5">Aucune donnée de progression enregistrée</p>
     </div>

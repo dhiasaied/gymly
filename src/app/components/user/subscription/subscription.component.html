@@ -1,40 +1,80 @@
-<div class="container-fluid py-4">
-  <div class="mb-4">
-    <h1 class="display-5 fw-bold mb-2">Mon abonnement</h1>
-    <p class="text-muted">Gérez votre abonnement à la salle de sport</p>
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Mon abonnement</h1>
+        <p class="page-subtitle">Gérez votre abonnement à la salle de sport</p>
+      </div>
+      <div class="header-icon">
+        <i class="bi bi-credit-card-2-front"></i>
+      </div>
+    </div>
   </div>
 
   <div *ngIf="subscription" class="row g-4">
     <div class="col-lg-8">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 py-3">
-          <h5 class="mb-0 fw-bold">Détails de l'abonnement</h5>
+      <div class="subscription-details-card">
+        <div class="card-header-section">
+          <div class="header-icon">
+            <i class="bi bi-credit-card-2-front"></i>
+          </div>
+          <h5 class="card-title">Détails de l'abonnement</h5>
         </div>
-        <div class="card-body">
-          <div class="row mb-4">
-            <div class="col-md-6 mb-3">
-              <p class="text-muted mb-1">Numéro d'abonnement</p>
-              <h6 class="fw-bold">{{ subscription.subscriptionNumber }}</h6>
+        <div class="card-body-section">
+          <div class="details-grid">
+            <div class="detail-item">
+              <div class="detail-icon">
+                <i class="bi bi-hash"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-label">Numéro d'abonnement</p>
+                <h6 class="detail-value">{{ subscription.subscriptionNumber }}</h6>
+              </div>
             </div>
-            <div class="col-md-6 mb-3">
-              <p class="text-muted mb-1">Type</p>
-              <h6 class="fw-bold">{{ subscription.type }}</h6>
+            <div class="detail-item">
+              <div class="detail-icon">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-label">Type</p>
+                <h6 class="detail-value">{{ subscription.type }}</h6>
+              </div>
             </div>
-            <div class="col-md-6 mb-3">
-              <p class="text-muted mb-1">Discipline</p>
-              <span class="badge bg-info fs-6">{{ subscription.discipline }}</span>
+            <div class="detail-item">
+              <div class="detail-icon">
+                <i class="bi bi-trophy"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-label">Discipline</p>
+                <span class="badge discipline-badge">{{ subscription.discipline }}</span>
+              </div>
             </div>
-            <div class="col-md-6 mb-3">
-              <p class="text-muted mb-1">Prix</p>
-              <h6 class="fw-bold text-primary">{{ subscription.price }} MAD</h6>
+            <div class="detail-item">
+              <div class="detail-icon">
+                <i class="bi bi-currency-dollar"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-label">Prix</p>
+                <h6 class="detail-value price-value">{{ subscription.price }} TND</h6>
+              </div>
             </div>
-            <div class="col-md-6 mb-3">
-              <p class="text-muted mb-1">Date de début</p>
-              <h6 class="fw-bold">{{ subscription.startDate | date:'short' }}</h6>
+            <div class="detail-item">
+              <div class="detail-icon">
+                <i class="bi bi-calendar-check"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-label">Date de début</p>
+                <h6 class="detail-value">{{ subscription.startDate | date:'short' }}</h6>
+              </div>
             </div>
-            <div class="col-md-6 mb-3">
-              <p class="text-muted mb-1">Date de fin</p>
-              <h6 class="fw-bold">{{ subscription.endDate | date:'short' }}</h6>
+            <div class="detail-item">
+              <div class="detail-icon">
+                <i class="bi bi-calendar-x"></i>
+              </div>
+              <div class="detail-content">
+                <p class="detail-label">Date de fin</p>
+                <h6 class="detail-value">{{ subscription.endDate | date:'short' }}</h6>
+              </div>
             </div>
           </div>
         </div>
@@ -42,17 +82,19 @@
     </div>
 
     <div class="col-lg-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body text-center">
-          <div class="bg-success bg-opacity-10 rounded-circle p-4 d-inline-block mb-3">
-            <i class="bi bi-check-circle fs-1 text-success"></i>
+      <div class="action-card">
+        <div class="action-icon-wrapper">
+          <div class="action-icon">
+            <i class="bi bi-check-circle"></i>
           </div>
-          <h5 class="fw-bold mb-2">Abonnement actif</h5>
-          <p class="text-muted mb-4">Votre abonnement est valide</p>
-          <button class="btn btn-outline-primary w-100 mb-2" (click)="downloadInvoice()">
+        </div>
+        <h5 class="action-title">Abonnement actif</h5>
+        <p class="action-description">Votre abonnement est valide</p>
+        <div class="action-buttons">
+          <button class="btn-action-primary" (click)="downloadInvoice()">
             <i class="bi bi-download me-2"></i>Télécharger la facture
           </button>
-          <button class="btn btn-outline-secondary w-100" (click)="renewSubscription()">
+          <button class="btn-action-secondary" (click)="renewSubscription()">
             <i class="bi bi-arrow-repeat me-2"></i>Renouveler
           </button>
         </div>

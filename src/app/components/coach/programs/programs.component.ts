@@ -18,8 +18,114 @@ interface Program {
 })
 export class CoachProgramsComponent {
   programs: Program[] = [
-    { id: 1, name: 'Programme 1', description: 'Description 1', duration: 12, discipline: 'Musculation', clients: 5, status: 'Actif' },
-    { id: 2, name: 'Programme 2', description: 'Description 2', duration: 8, discipline: 'Cardio', clients: 3, status: 'Actif' }
+    { 
+      id: 1, 
+      name: 'Transformation Complète 12 Semaines', 
+      description: 'Programme intensif de 12 semaines combinant musculation et cardio pour une transformation complète du corps. Idéal pour perdre du poids et gagner en masse musculaire.', 
+      duration: 12, 
+      discipline: 'Musculation', 
+      clients: 8, 
+      status: 'Actif' 
+    },
+    { 
+      id: 2, 
+      name: 'Cardio Intensif - Perte de Poids', 
+      description: 'Programme cardio de 8 semaines axé sur la perte de poids et l\'amélioration de l\'endurance cardiovasculaire. Sessions d\'entraînement HIIT et cardio modéré.', 
+      duration: 8, 
+      discipline: 'Cardio', 
+      clients: 12, 
+      status: 'Actif' 
+    },
+    { 
+      id: 3, 
+      name: 'Force et Puissance - Niveau Avancé', 
+      description: 'Programme avancé de 16 semaines pour développer la force maximale et la puissance explosive. Focus sur les mouvements composés et la progression linéaire.', 
+      duration: 16, 
+      discipline: 'Musculation', 
+      clients: 5, 
+      status: 'Actif' 
+    },
+    { 
+      id: 4, 
+      name: 'Yoga Flow et Flexibilité', 
+      description: 'Programme de 10 semaines pour améliorer la flexibilité, la mobilité et la relaxation. Combinaison de Vinyasa Flow, Yin Yoga et étirements profonds.', 
+      duration: 10, 
+      discipline: 'Yoga', 
+      clients: 15, 
+      status: 'Actif' 
+    },
+    { 
+      id: 5, 
+      name: 'Prise de Masse Musculaire', 
+      description: 'Programme de 14 semaines spécialement conçu pour la prise de masse musculaire. Entraînement en hypertrophie avec nutrition optimisée.', 
+      duration: 14, 
+      discipline: 'Musculation', 
+      clients: 7, 
+      status: 'Actif' 
+    },
+    { 
+      id: 6, 
+      name: 'Pilates Core Strength', 
+      description: 'Programme de 8 semaines axé sur le renforcement du core et l\'amélioration de la posture. Exercices de Pilates classiques et modernes.', 
+      duration: 8, 
+      discipline: 'Pilates', 
+      clients: 10, 
+      status: 'Actif' 
+    },
+    { 
+      id: 7, 
+      name: 'HIIT Fat Burner', 
+      description: 'Programme intensif de 6 semaines utilisant l\'entraînement par intervalles à haute intensité (HIIT) pour brûler les graisses rapidement et efficacement.', 
+      duration: 6, 
+      discipline: 'Cardio', 
+      clients: 18, 
+      status: 'Actif' 
+    },
+    { 
+      id: 8, 
+      name: 'Débutant - Premiers Pas en Musculation', 
+      description: 'Programme d\'initiation de 10 semaines pour les débutants. Apprentissage des mouvements de base, technique correcte et progression graduelle.', 
+      duration: 10, 
+      discipline: 'Musculation', 
+      clients: 20, 
+      status: 'Actif' 
+    },
+    { 
+      id: 9, 
+      name: 'Zumba Fitness Fun', 
+      description: 'Programme de 12 semaines combinant danse latine et fitness. Cours dynamiques et énergiques pour s\'amuser tout en brûlant des calories.', 
+      duration: 12, 
+      discipline: 'Autre', 
+      clients: 25, 
+      status: 'Actif' 
+    },
+    { 
+      id: 10, 
+      name: 'Récupération Active et Mobilité', 
+      description: 'Programme de 6 semaines axé sur la récupération, la mobilité articulaire et la prévention des blessures. Idéal pour compléter d\'autres entraînements.', 
+      duration: 6, 
+      discipline: 'Autre', 
+      clients: 6, 
+      status: 'Actif' 
+    },
+    { 
+      id: 11, 
+      name: 'CrossFit Functional Training', 
+      description: 'Programme de 12 semaines inspiré du CrossFit. Entraînement fonctionnel varié combinant force, cardio et agilité pour une condition physique complète.', 
+      duration: 12, 
+      discipline: 'Autre', 
+      clients: 9, 
+      status: 'Actif' 
+    },
+    { 
+      id: 12, 
+      name: 'Préparation Marathon', 
+      description: 'Programme de 20 semaines pour préparer un marathon. Plan d\'entraînement progressif incluant courses longues, fractionné et renforcement musculaire.', 
+      duration: 20, 
+      discipline: 'Cardio', 
+      clients: 4, 
+      status: 'Actif' 
+    }
   ];
 
   afficherDonnees(programId: number): void {

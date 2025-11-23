@@ -58,5 +58,18 @@ export class LayoutComponent implements OnInit {
         return 'Membre';
     }
   }
+
+  getProfileRoute(): string {
+    if (!this.currentUser) return '/login';
+    
+    switch (this.currentUser.role) {
+      case UserRole.DIRECTOR:
+        return '/director/profile';
+      case UserRole.COACH:
+        return '/coach/profile';
+      default:
+        return '/user/profile';
+    }
+  }
 }
 

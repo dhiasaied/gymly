@@ -1,79 +1,99 @@
-<div class="container-fluid py-4">
-  <div class="mb-4">
-    <h1 class="display-5 fw-bold mb-2">Statistiques</h1>
-    <p class="text-muted">Analysez les statistiques d'activité de votre salle</p>
-  </div>
-
-  <div class="row g-4 mb-4">
-    <div class="col-md-6 col-lg-3">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body text-center">
-          <div class="bg-primary bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
-            <i class="bi bi-people fs-2 text-primary"></i>
-          </div>
-          <h3 class="fw-bold mb-1">0</h3>
-          <p class="text-muted mb-0">Membres actifs</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-6 col-lg-3">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body text-center">
-          <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
-            <i class="bi bi-calendar-check fs-2 text-success"></i>
-          </div>
-          <h3 class="fw-bold mb-1">0</h3>
-          <p class="text-muted mb-0">Séances ce mois</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-6 col-lg-3">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body text-center">
-          <div class="bg-info bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
-            <i class="bi bi-clock-history fs-2 text-info"></i>
-          </div>
-          <h3 class="fw-bold mb-1">0h</h3>
-          <p class="text-muted mb-0">Heures d'entraînement</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-6 col-lg-3">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body text-center">
-          <div class="bg-warning bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
-            <i class="bi bi-person-check fs-2 text-warning"></i>
-          </div>
-          <h3 class="fw-bold mb-1">0</h3>
-          <p class="text-muted mb-0">Taux de fréquentation</p>
-        </div>
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Statistiques</h1>
+        <p class="page-subtitle">Analysez les statistiques d'activité de votre salle</p>
       </div>
     </div>
   </div>
 
-  <div class="row g-4">
-    <div class="col-lg-6">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 py-3">
-          <h5 class="mb-0 fw-bold">Activité par jour</h5>
+  <div class="stats-grid mb-4">
+    <div class="stat-card stat-primary">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-people"></i>
         </div>
-        <div class="card-body">
-          <p class="text-muted text-center py-5">Graphique d'activité à venir...</p>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Membres actifs</div>
+        <div class="stat-value">{{ activeMembers }}</div>
+        <div class="stat-trend">
+          <i class="bi bi-arrow-up"></i>
+          <span>Ce mois</span>
         </div>
       </div>
     </div>
 
-    <div class="col-lg-6">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 py-3">
-          <h5 class="mb-0 fw-bold">Répartition par discipline</h5>
+    <div class="stat-card stat-success">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-calendar-check"></i>
         </div>
-        <div class="card-body">
-          <p class="text-muted text-center py-5">Graphique de répartition à venir...</p>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Séances ce mois</div>
+        <div class="stat-value">{{ sessionsThisMonth }}</div>
+        <div class="stat-trend">
+          <i class="bi bi-graph-up"></i>
+          <span>En progression</span>
         </div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-info">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-clock-history"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Heures d'entraînement</div>
+        <div class="stat-value">{{ trainingHours | number:'1.0-0' }}h</div>
+        <div class="stat-trend">
+          <i class="bi bi-clock"></i>
+          <span>Total</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-warning">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-person-check"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Taux de fréquentation</div>
+        <div class="stat-value">{{ attendanceRate | number:'1.0-0' }}%</div>
+        <div class="stat-trend">
+          <i class="bi bi-percent"></i>
+          <span>Moyenne</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-header">
+        <h5 class="mb-0 fw-bold">Activité par jour</h5>
+      </div>
+      <div class="chart-body">
+        <canvas id="dailyActivityChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <h5 class="mb-0 fw-bold">Répartition par discipline</h5>
+      </div>
+      <div class="chart-body">
+        <canvas id="activityByDisciplineChart"></canvas>
       </div>
     </div>
   </div>

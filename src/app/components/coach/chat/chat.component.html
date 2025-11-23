@@ -1,76 +1,87 @@
 <div class="container-fluid py-4">
-  <div class="mb-4">
+  <div class="page-header">
     <h1 class="display-5 fw-bold mb-2">Messages</h1>
     <p class="text-muted">Communiquez avec vos clients</p>
   </div>
 
-  <div class="row g-4">
+  <div class="row g-4 chat-layout">
     <div class="col-lg-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 py-3">
-          <div class="input-group">
-            <span class="input-group-text bg-light border-0">
+      <div class="chat-sidebar">
+        <div class="sidebar-header">
+          <div class="search-box">
               <i class="bi bi-search"></i>
-            </span>
-            <input type="text" class="form-control border-0 bg-light" placeholder="Rechercher...">
+            <input type="text" placeholder="Rechercher un client...">
           </div>
         </div>
-        <div class="list-group list-group-flush">
-          <a href="#" class="list-group-item list-group-item-action active" *ngFor="let chat of [1,2,3,4,5]">
-            <div class="d-flex align-items-center">
-              <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
-                <i class="bi bi-person text-primary"></i>
+        <div class="sidebar-contacts">
+          <div class="contact-item" 
+               [class.active]="selectedClient?.id === client.id"
+               *ngFor="let client of clients"
+               (click)="selectClient(client)">
+            <div class="contact-avatar">
+              {{ client.firstName.charAt(0) }}{{ client.lastName.charAt(0) }}
               </div>
-              <div class="flex-grow-1">
-                <h6 class="mb-0 fw-bold">Nom du client</h6>
-                <small class="text-muted">Dernier message...</small>
-              </div>
-              <span class="badge bg-primary rounded-pill">2</span>
+            <div class="contact-info">
+              <h6 class="contact-name">{{ client.firstName }} {{ client.lastName }}</h6>
+              <span class="contact-status" [class.online]="client.isOnline" [class.offline]="!client.isOnline">
+                {{ client.isOnline ? 'En ligne' : 'Hors ligne' }}
+              </span>
+              <p class="contact-last-message">{{ client.lastMessage }}</p>
             </div>
-          </a>
+            <span class="unread-badge" *ngIf="client.unreadCount > 0">{{ client.unreadCount }}</span>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="col-lg-8">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-header bg-white border-0 py-3">
-          <div class="d-flex align-items-center">
-            <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
-              <i class="bi bi-person text-primary"></i>
+      <div class="chat-container" *ngIf="selectedClient">
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <div class="chat-avatar">
+              {{ selectedClient.firstName.charAt(0) }}{{ selectedClient.lastName.charAt(0) }}
             </div>
             <div>
-              <h6 class="mb-0 fw-bold">Nom du client</h6>
-              <small class="text-muted">En ligne</small>
+              <h6 class="chat-title">{{ selectedClient.firstName }} {{ selectedClient.lastName }}</h6>
+              <span class="chat-status" [class.online]="selectedClient.isOnline" [class.offline]="!selectedClient.isOnline">
+                {{ selectedClient.isOnline ? 'En ligne' : 'Hors ligne' }}
+              </span>
             </div>
           </div>
         </div>
-        <div class="card-body" style="height: 400px; overflow-y: auto;">
-          <div class="mb-3">
-            <div class="d-flex justify-content-start">
-              <div class="bg-light rounded p-3" style="max-width: 70%;">
-                <p class="mb-0">Message du client...</p>
-                <small class="text-muted">10:30</small>
+        <div class="chat-messages">
+          <div class="message received">
+            <div class="message-avatar">
+              {{ selectedClient.firstName.charAt(0) }}{{ selectedClient.lastName.charAt(0) }}
               </div>
+            <div class="message-content">
+              <p>{{ selectedClient.lastMessage }}</p>
+              <span class="message-time">{{ selectedClient.lastMessageTime }}</span>
             </div>
           </div>
-          <div class="mb-3">
-            <div class="d-flex justify-content-end">
-              <div class="bg-primary text-white rounded p-3" style="max-width: 70%;">
-                <p class="mb-0">Votre réponse...</p>
-                <small class="text-white-50">10:32</small>
+          <div class="message sent">
+            <div class="message-content">
+              <p>Merci pour votre message. Je vais vous préparer un programme personnalisé.</p>
+              <span class="message-time">10:32</span>
               </div>
+            <div class="message-avatar">
+              CO
             </div>
           </div>
         </div>
-        <div class="card-footer bg-white border-0">
-          <div class="input-group">
-            <input type="text" class="form-control" placeholder="Tapez votre message..." [(ngModel)]="message" (keyup.enter)="sendMessage()">
-            <button class="btn btn-primary" (click)="sendMessage()">
-              <i class="bi bi-send"></i>
+        <div class="chat-input">
+          <input type="text" placeholder="Tapez votre message..." [(ngModel)]="message" (keyup.enter)="sendMessage()">
+          <button class="btn-send" (click)="sendMessage()">
+            <i class="bi bi-send-fill"></i>
             </button>
           </div>
+      </div>
+      <div class="chat-empty" *ngIf="!selectedClient">
+        <div class="empty-icon">
+          <i class="bi bi-chat-dots"></i>
         </div>
+        <h3>Sélectionnez un client</h3>
+        <p class="text-muted">Choisissez un client dans la liste pour commencer la conversation</p>
       </div>
     </div>
   </div>

@@ -1,34 +1,68 @@
-<div class="container-fluid py-4">
-  <div class="mb-4">
-    <h1 class="display-5 fw-bold mb-2">Mes programmes</h1>
-    <p class="text-muted">Consultez vos programmes d'entraînement personnalisés</p>
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Mes programmes</h1>
+        <p class="page-subtitle">Consultez vos programmes d'entraînement personnalisés</p>
+      </div>
+      <div class="header-icon">
+        <i class="bi bi-file-earmark-text"></i>
+      </div>
+    </div>
   </div>
 
   <div class="row g-4">
     <div class="col-md-6 col-lg-4" *ngFor="let program of programs">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-start mb-3">
-            <div>
-              <h5 class="fw-bold mb-1">{{ program.name }}</h5>
-              <span class="badge bg-success">Actif</span>
-            </div>
+      <div class="program-card">
+        <div class="program-header">
+          <div class="program-icon">
+            <i class="bi bi-activity"></i>
           </div>
-          <p class="text-muted mb-3">{{ program.description }}</p>
-          <div class="mb-3">
-            <small class="text-muted d-block mb-1">
-              <i class="bi bi-calendar-event me-1"></i>
-              <strong>Début:</strong> {{ program.startDate | date:'short' }}
-            </small>
-            <small class="text-muted d-block">
-              <i class="bi bi-calendar-check me-1"></i>
-              <strong>Fin:</strong> {{ program.endDate | date:'short' }}
-            </small>
+          <div class="program-title-section">
+            <h5 class="program-name">{{ program.name }}</h5>
+            <span class="program-status">Actif</span>
           </div>
         </div>
-        <div class="card-footer bg-white border-0">
-          <button class="btn btn-primary btn-sm w-100">
-            <i class="bi bi-eye me-1"></i>Voir les détails
+        <div class="program-body">
+          <p class="program-description">{{ program.description }}</p>
+          
+          <div class="program-dates">
+            <div class="date-item">
+              <i class="bi bi-calendar-event"></i>
+              <div>
+                <span class="date-label">Début</span>
+                <span class="date-value">{{ program.startDate | date:'short' }}</span>
+              </div>
+            </div>
+            <div class="date-item">
+              <i class="bi bi-calendar-check"></i>
+              <div>
+                <span class="date-label">Fin</span>
+                <span class="date-value">{{ program.endDate | date:'short' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="program-exercises" *ngIf="program.exercises && program.exercises.length > 0">
+            <div class="exercises-header">
+              <i class="bi bi-list-check"></i>
+              <span>Exercices ({{ program.exercises.length }})</span>
+            </div>
+            <div class="exercises-list">
+              <div class="exercise-item" *ngFor="let exercise of program.exercises.slice(0, 3)">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>{{ exercise.name }}</span>
+                <span class="exercise-specs">{{ exercise.sets }}x{{ exercise.reps }}</span>
+              </div>
+              <div class="exercise-more" *ngIf="program.exercises.length > 3">
+                +{{ program.exercises.length - 3 }} autres exercices
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="program-footer">
+          <button class="btn-view-details">
+            <i class="bi bi-eye me-2"></i>Voir les détails
           </button>
         </div>
       </div>

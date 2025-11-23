@@ -1,46 +1,69 @@
-<div class="container-fluid py-4">
-  <div class="mb-4">
-    <h1 class="display-5 fw-bold mb-2">Mes réservations</h1>
-    <p class="text-muted">Gérez toutes vos réservations de séances</p>
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Mes réservations</h1>
+        <p class="page-subtitle">Gérez toutes vos réservations de séances</p>
+      </div>
+      <div class="header-icon">
+        <i class="bi bi-bookmark"></i>
+      </div>
+    </div>
   </div>
 
   <div class="row g-4">
     <div class="col-md-6 col-lg-4" *ngFor="let booking of bookings">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-start mb-3">
-            <div>
-              <h5 class="fw-bold mb-1">{{ booking.discipline }}</h5>
-              <span class="badge bg-success">Réservé</span>
-            </div>
-            <div class="dropdown">
-              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" [id]="'dropdownMenuButton' + booking.id" data-bs-toggle="dropdown" [attr.aria-expanded]="false">
-                <i class="bi bi-three-dots"></i>
-              </button>
-              <ul class="dropdown-menu" [attr.aria-labelledby]="'dropdownMenuButton' + booking.id">
-                <li><a class="dropdown-item" (click)="viewDetails(booking)"><i class="bi bi-eye me-2"></i>Détails</a></li>
-                <li><a class="dropdown-item text-danger" (click)="cancelBooking(booking)"><i class="bi bi-x-circle me-2"></i>Annuler</a></li>
-              </ul>
-            </div>
+      <div class="booking-card">
+        <div class="booking-header">
+          <div class="booking-type-badge" [class.private]="booking.type === 'private'" [class.group]="booking.type === 'group'">
+            <i [class]="booking.type === 'private' ? 'bi bi-person' : 'bi bi-people'"></i>
+            {{ booking.type === 'private' ? 'Privé' : 'Groupe' }}
           </div>
-          <div class="mb-3">
-            <p class="mb-2">
-              <i class="bi bi-person-badge text-primary me-2"></i>
-              <strong>Coach:</strong> {{ booking.coachName }}
-            </p>
-            <p class="mb-2">
-              <i class="bi bi-calendar text-info me-2"></i>
-              <strong>Date:</strong> {{ booking.date | date:'short' }}
-            </p>
-            <p class="mb-0">
-              <i class="bi bi-clock text-success me-2"></i>
-              <strong>Heure:</strong> {{ booking.startTime }} - {{ booking.endTime }}
-            </p>
+          <div class="dropdown">
+            <button class="btn-icon" type="button" [id]="'dropdownMenuButton' + booking.id" data-bs-toggle="dropdown">
+              <i class="bi bi-three-dots-vertical"></i>
+            </button>
+            <ul class="dropdown-menu" [attr.aria-labelledby]="'dropdownMenuButton' + booking.id">
+              <li><a class="dropdown-item" (click)="viewDetails(booking)"><i class="bi bi-eye me-2"></i>Détails</a></li>
+              <li><a class="dropdown-item text-danger" (click)="cancelBooking(booking)"><i class="bi bi-x-circle me-2"></i>Annuler</a></li>
+            </ul>
           </div>
         </div>
-        <div class="card-footer bg-white border-0">
-          <button class="btn btn-outline-danger btn-sm w-100" (click)="cancelBooking(booking)">
-            <i class="bi bi-x-circle me-1"></i>Annuler la réservation
+        <div class="booking-content">
+          <h5 class="booking-discipline">{{ booking.discipline }}</h5>
+          <div class="booking-info">
+            <div class="info-item">
+              <div class="info-icon coach-icon">
+                <i class="bi bi-person-badge"></i>
+              </div>
+              <div class="info-text">
+                <span class="info-label">Coach</span>
+                <span class="info-value">{{ booking.coachName }}</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon date-icon">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+              <div class="info-text">
+                <span class="info-label">Date</span>
+                <span class="info-value">{{ booking.date | date:'short' }}</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon time-icon">
+                <i class="bi bi-clock"></i>
+              </div>
+              <div class="info-text">
+                <span class="info-label">Heure</span>
+                <span class="info-value">{{ booking.startTime }} - {{ booking.endTime }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="booking-footer">
+          <button class="btn-cancel" (click)="cancelBooking(booking)">
+            <i class="bi bi-x-circle me-2"></i>Annuler
           </button>
         </div>
       </div>

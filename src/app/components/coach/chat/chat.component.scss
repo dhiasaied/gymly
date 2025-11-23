@@ -1,15 +1,7 @@
 @import 'styles/variables.scss';
 
-.page-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  height: calc(100vh - 200px);
-  display: flex;
-  flex-direction: column;
-}
-
 .page-header {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 
   h1 {
     font-size: 2.5rem;
@@ -18,17 +10,210 @@
     margin-bottom: 0.5rem;
     letter-spacing: -0.02em;
   }
+
+  p {
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+  }
+}
+
+.chat-layout {
+  min-height: 600px;
+}
+
+.chat-sidebar {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--border-color);
+  overflow: hidden;
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+
+  .sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      i {
+        position: absolute;
+        left: 1rem;
+        color: var(--text-secondary);
+      }
+
+      input {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        border: 2px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        background: var(--bg-secondary);
+        transition: all var(--transition-base);
+
+        &:focus {
+          outline: none;
+          border-color: var(--primary-color);
+          background: var(--bg-primary);
+        }
+      }
+    }
+  }
+
+  .sidebar-contacts {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem;
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      border: 2px solid transparent;
+
+      &:hover {
+        background: var(--bg-secondary);
+        transform: translateX(4px);
+      }
+
+      &.active {
+        background: rgba(13, 110, 253, 0.1);
+        border-color: var(--primary-color);
+
+        .contact-name {
+          color: var(--primary-color);
+        }
+      }
+
+      .contact-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--primary-color);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      .contact-info {
+        flex: 1;
+        min-width: 0;
+
+        .contact-name {
+          font-size: 1rem;
+          font-weight: 700;
+          color: var(--text-primary);
+          margin-bottom: 0.25rem;
+        }
+
+        .contact-status {
+          font-size: 0.75rem;
+          font-weight: 600;
+          display: block;
+          margin-bottom: 0.25rem;
+
+          &.online {
+            color: #28a745;
+          }
+
+          &.offline {
+            color: #6c757d;
+          }
+        }
+
+        .contact-last-message {
+          font-size: 0.875rem;
+          color: var(--text-secondary);
+          margin: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+
+      .unread-badge {
+        background: var(--primary-color);
+        color: #ffffff;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+    }
+  }
 }
 
 .chat-container {
-  flex: 1;
   display: flex;
   flex-direction: column;
   background: var(--bg-primary);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   border: 2px solid var(--border-color);
   overflow: hidden;
+  height: 600px;
+}
+
+.chat-header {
+  padding: 1.5rem;
+  border-bottom: 2px solid var(--border-color);
+  background: var(--bg-primary);
+
+  .chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .chat-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .chat-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 0.25rem 0;
+    }
+
+    .chat-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+
+      &.online {
+        color: #28a745;
+      }
+
+      &.offline {
+        color: #6c757d;
+      }
+    }
+  }
 }
 
 .chat-messages {
@@ -49,9 +234,13 @@
       flex-direction: row-reverse;
 
       .message-content {
-        background: var(--secondary-color);
-        color: var(--text-inverse);
-        border-radius: var(--radius-xl) var(--radius-xl) var(--radius-sm) var(--radius-xl);
+        background: var(--primary-color);
+        color: #ffffff;
+        border-radius: 18px 18px 4px 18px;
+      }
+
+      .message-time {
+        color: rgba(255, 255, 255, 0.7);
       }
     }
 
@@ -60,20 +249,25 @@
         background: var(--bg-primary);
         color: var(--text-primary);
         border: 2px solid var(--border-color);
-        border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-sm);
+        border-radius: 18px 18px 18px 4px;
+      }
+
+      .message-time {
+        color: var(--text-secondary);
       }
     }
 
     .message-avatar {
       width: 40px;
       height: 40px;
-      border-radius: var(--radius-full);
-      background: var(--secondary-color);
+      border-radius: 50%;
+      background: var(--primary-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-inverse);
+      color: #ffffff;
       font-weight: 700;
+      font-size: 0.875rem;
       flex-shrink: 0;
     }
 
@@ -81,6 +275,16 @@
       max-width: 70%;
       padding: 1rem 1.25rem;
       box-shadow: var(--shadow-sm);
+
+      p {
+        margin: 0 0 0.5rem 0;
+        line-height: 1.5;
+      }
+
+      .message-time {
+        font-size: 0.75rem;
+        display: block;
+      }
     }
   }
 }
@@ -99,30 +303,72 @@
     border-radius: var(--radius-lg);
     font-size: 1rem;
     transition: all var(--transition-base);
+    background: var(--bg-secondary);
 
     &:focus {
       outline: none;
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+      border-color: var(--primary-color);
+      background: var(--bg-primary);
+      box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
     }
   }
 
-  button {
-    padding: 1rem 2rem;
-    background: var(--secondary-color);
-    color: var(--text-inverse);
+  .btn-send {
+    padding: 1rem 1.5rem;
+    background: var(--primary-color);
+    color: #ffffff;
     border: none;
     border-radius: var(--radius-lg);
     font-weight: 600;
     cursor: pointer;
     transition: all var(--transition-base);
     box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     &:hover {
-      background: var(--secondary-hover);
+      background: #0b5ed7;
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
+  }
+}
+
+.chat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 600px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--border-color);
+
+  .empty-icon {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 2rem;
+    background: #f8f9fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: #adb5bd;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
   }
 }
 

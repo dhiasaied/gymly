@@ -1,19 +1,19 @@
 <div class="container-fluid py-4">
-  <div class="mb-4">
+  <div class="page-header">
     <h1 class="display-5 fw-bold mb-2">Gestion des disponibilités</h1>
     <p class="text-muted">Définissez vos horaires de disponibilité</p>
   </div>
 
   <div class="row g-4">
     <div class="col-lg-8">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 py-3">
+      <div class="availability-card">
+        <div class="card-header-custom">
           <h5 class="mb-0 fw-bold">Calendrier de disponibilité</h5>
         </div>
-        <div class="card-body">
-          <div class="table-responsive">
-            <table class="table table-bordered">
-              <thead class="table-light">
+        <div class="card-body-custom">
+          <div class="availability-table">
+            <table>
+              <thead>
                 <tr>
                   <th>Jour</th>
                   <th>Matin</th>
@@ -23,31 +23,34 @@
               </thead>
               <tbody>
                 <tr *ngFor="let day of ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']">
-                  <td><strong>{{ day }}</strong></td>
+                  <td class="day-name"><strong>{{ day }}</strong></td>
                   <td>
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" type="checkbox" id="morning-{{day}}">
-                      <label class="form-check-label" for="morning-{{day}}">8h - 12h</label>
-                    </div>
+                    <label class="switch-label">
+                      <input type="checkbox" id="morning-{{day}}" class="availability-switch">
+                      <span class="switch-slider"></span>
+                      <span class="switch-text">8h - 12h</span>
+                    </label>
                   </td>
                   <td>
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" type="checkbox" id="afternoon-{{day}}">
-                      <label class="form-check-label" for="afternoon-{{day}}">14h - 18h</label>
-                    </div>
+                    <label class="switch-label">
+                      <input type="checkbox" id="afternoon-{{day}}" class="availability-switch">
+                      <span class="switch-slider"></span>
+                      <span class="switch-text">14h - 18h</span>
+                    </label>
                   </td>
                   <td>
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" type="checkbox" id="evening-{{day}}">
-                      <label class="form-check-label" for="evening-{{day}}">18h - 22h</label>
-                    </div>
+                    <label class="switch-label">
+                      <input type="checkbox" id="evening-{{day}}" class="availability-switch">
+                      <span class="switch-slider"></span>
+                      <span class="switch-text">18h - 22h</span>
+                    </label>
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <div class="mt-3">
-            <button class="btn btn-primary" (click)="saveAvailability()">
+          <div class="save-button-wrapper">
+            <button class="btn-save" (click)="saveAvailability()">
               <i class="bi bi-save me-2"></i>Enregistrer les disponibilités
             </button>
           </div>
@@ -56,22 +59,37 @@
     </div>
 
     <div class="col-lg-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 py-3">
+      <div class="availability-card">
+        <div class="card-header-custom">
           <h5 class="mb-0 fw-bold">Disponibilités actuelles</h5>
         </div>
-        <div class="card-body">
-          <div class="mb-3">
-            <h6 class="fw-bold">Cette semaine</h6>
-            <p class="text-muted small">Aucune disponibilité définie</p>
+        <div class="card-body-custom">
+          <div class="stats-item">
+            <div class="stats-icon bg-primary">
+              <i class="bi bi-calendar-week"></i>
+            </div>
+            <div class="stats-content">
+              <h6 class="fw-bold">Cette semaine</h6>
+              <p class="text-muted small mb-0">Aucune disponibilité définie</p>
+            </div>
           </div>
-          <div class="mb-3">
-            <h6 class="fw-bold">Heures totales</h6>
-            <p class="text-muted small">0 heures/semaine</p>
+          <div class="stats-item">
+            <div class="stats-icon bg-info">
+              <i class="bi bi-clock-history"></i>
+            </div>
+            <div class="stats-content">
+              <h6 class="fw-bold">Heures totales</h6>
+              <p class="text-muted small mb-0">0 heures/semaine</p>
+            </div>
           </div>
-          <div>
-            <h6 class="fw-bold">Prochaines séances</h6>
-            <p class="text-muted small">Aucune séance planifiée</p>
+          <div class="stats-item">
+            <div class="stats-icon bg-success">
+              <i class="bi bi-calendar-check"></i>
+            </div>
+            <div class="stats-content">
+              <h6 class="fw-bold">Prochaines séances</h6>
+              <p class="text-muted small mb-0">Aucune séance planifiée</p>
+            </div>
           </div>
         </div>
       </div>

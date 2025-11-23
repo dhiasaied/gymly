@@ -18,6 +18,7 @@ import { DirectorStatisticsComponent } from './components/director/statistics/st
 import { DirectorCoachesComponent } from './components/director/coaches/coaches.component';
 import { DirectorEquipmentComponent } from './components/director/equipment/equipment.component';
 import { DirectorEntriesComponent } from './components/director/entries/entries.component';
+import { DirectorProfileComponent } from './components/director/profile/profile.component';
 
 // User components
 import { UserDashboardComponent } from './components/user/dashboard/dashboard.component';
@@ -36,6 +37,7 @@ import { CoachProgramsComponent } from './components/coach/programs/programs.com
 import { CoachClientsComponent } from './components/coach/clients/clients.component';
 import { CoachAvailabilityComponent } from './components/coach/availability/availability.component';
 import { CoachChatComponent } from './components/coach/chat/chat.component';
+import { CoachProfileComponent } from './components/coach/profile/profile.component';
 
 @NgModule({
   declarations: [
@@ -52,6 +54,7 @@ import { CoachChatComponent } from './components/coach/chat/chat.component';
     DirectorCoachesComponent,
     DirectorEquipmentComponent,
     DirectorEntriesComponent,
+    DirectorProfileComponent,
     // User
     UserDashboardComponent,
     UserSubscriptionComponent,
@@ -67,7 +70,8 @@ import { CoachChatComponent } from './components/coach/chat/chat.component';
     CoachProgramsComponent,
     CoachClientsComponent,
     CoachAvailabilityComponent,
-    CoachChatComponent
+    CoachChatComponent,
+    CoachProfileComponent
   ],
   imports: [
     BrowserModule,

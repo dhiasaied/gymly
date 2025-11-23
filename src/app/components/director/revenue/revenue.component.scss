@@ -1,68 +1,293 @@
 @import 'styles/variables.scss';
 
-.page-container {
+.page-wrapper {
   max-width: 1400px;
   margin: 0 auto;
+  padding: 2rem;
 }
 
 .page-header {
   margin-bottom: 2.5rem;
 
-  h1 {
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.02em;
-  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
 
-  p {
-    color: var(--text-secondary);
-    font-size: 1.125rem;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--primary-color);
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .page-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.125rem;
+      margin: 0;
+    }
   }
 }
 
-.revenue-card {
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
   background: var(--bg-primary);
-  padding: 3rem;
+  padding: 2rem;
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   border: 2px solid var(--border-color);
-  text-align: center;
+  transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
 
   &::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
-    right: 0;
-    height: 5px;
-    background: var(--success-color);
+    width: 5px;
+    height: 100%;
+    transition: width 0.3s ease;
   }
 
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     box-shadow: var(--shadow-xl);
-    border-color: var(--success-color);
+    border-color: transparent;
+
+    &::before {
+      width: 100%;
+      opacity: 0.05;
+    }
   }
 
-  .amount {
-    font-size: 3.5rem;
-    font-weight: 800;
-    color: var(--success-color);
-    margin: 1.5rem 0;
-    letter-spacing: -0.02em;
+  &.stat-success {
+    &::before {
+      background: #28a745;
+    }
+
+    .stat-icon {
+      background: #28a745;
+    }
+
+    .stat-decoration {
+      background: rgba(40, 167, 69, 0.1);
+    }
+
+    &:hover {
+      border-color: #28a745;
+    }
   }
 
-  .revenue-label {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
+  &.stat-primary {
+    &::before {
+      background: #0d6efd;
+    }
+
+    .stat-icon {
+      background: #0d6efd;
+    }
+
+    .stat-decoration {
+      background: rgba(13, 110, 253, 0.1);
+    }
+
+    &:hover {
+      border-color: #0d6efd;
+    }
+  }
+
+  &.stat-info {
+    &::before {
+      background: #0dcaf0;
+    }
+
+    .stat-icon {
+      background: #0dcaf0;
+    }
+
+    .stat-decoration {
+      background: rgba(13, 202, 240, 0.1);
+    }
+
+    &:hover {
+      border-color: #0dcaf0;
+    }
+  }
+
+  &.stat-warning {
+    &::before {
+      background: #ffc107;
+    }
+
+    .stat-icon {
+      background: #ffc107;
+    }
+
+    .stat-decoration {
+      background: rgba(255, 193, 7, 0.1);
+    }
+
+    &:hover {
+      border-color: #ffc107;
+    }
+  }
+
+  .stat-icon-wrapper {
+    position: relative;
+    flex-shrink: 0;
+
+    .stat-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.75rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat-decoration {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      z-index: 1;
+    }
+  }
+
+  .stat-content {
+    flex: 1;
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    .stat-trend {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+
+      i {
+        font-size: 0.75rem;
+      }
+    }
+  }
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--border-color);
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+  }
+
+  .chart-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 2px solid var(--border-color);
+    background: var(--bg-primary);
+
+    h5 {
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      &::before {
+        content: '';
+        width: 4px;
+        height: 20px;
+        background: var(--primary-color);
+        border-radius: 2px;
+      }
+    }
+  }
+
+  .chart-body {
+    padding: 2rem;
+    min-height: 300px;
+  }
+
+  &.chart-large {
+    .chart-body {
+      min-height: 400px;
+    }
+  }
+
+  &.chart-small {
+    .chart-body {
+      min-height: 350px;
+    }
   }
 }
 

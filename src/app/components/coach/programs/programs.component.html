@@ -1,64 +1,71 @@
 <div class="container-fluid py-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h1 class="display-5 fw-bold mb-2">Programmes personnalisés</h1>
-      <p class="text-muted">Créez et gérez des programmes d'entraînement pour vos clients</p>
+  <div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1 class="display-5 fw-bold mb-2">Programmes personnalisés</h1>
+        <p class="text-muted">Créez et gérez des programmes d'entraînement pour vos clients</p>
+      </div>
+      <button class="btn-add-program" (click)="ajouterDonnees()">
+        <i class="bi bi-plus-circle me-2"></i>Créer un programme
+      </button>
     </div>
-    <button class="btn btn-primary" (click)="ajouterDonnees()">
-      <i class="bi bi-plus-circle me-2"></i>Ajouter donnée
-    </button>
   </div>
 
-  <div class="row g-4">
-    <div class="col-md-6 col-lg-4" *ngFor="let program of programs">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-start mb-3">
-            <div>
-              <h5 class="fw-bold mb-1">{{ program.name }}</h5>
-              <span class="badge" [ngClass]="{'bg-success': program.status === 'Actif', 'bg-secondary': program.status !== 'Actif'}">
-                {{ program.status }}
-              </span>
-            </div>
-            <div class="dropdown">
-              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" [id]="'dropdownMenuButton' + program.id" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="bi bi-three-dots"></i>
-              </button>
-              <ul class="dropdown-menu" [attr.aria-labelledby]="'dropdownMenuButton' + program.id">
-                <li><a class="dropdown-item" (click)="modifierDonnees(program.id)"><i class="bi bi-pencil me-2"></i>Modifier</a></li>
-                <li><a class="dropdown-item text-danger" (click)="deleteProgram(program.id)"><i class="bi bi-trash me-2"></i>Supprimer</a></li>
-              </ul>
-            </div>
+  <div class="programs-grid">
+    <div class="program-card" *ngFor="let program of programs">
+      <div class="program-header">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <h3>{{ program.name }}</h3>
+            <span class="program-badge" [class.active]="program.status === 'Actif'" [class.inactive]="program.status !== 'Actif'">
+              {{ program.status }}
+            </span>
           </div>
-          <p class="text-muted mb-3">{{ program.description }}</p>
-          <div class="mb-3">
-            <small class="text-muted d-block mb-1">
-              <i class="bi bi-calendar me-1"></i>Durée: {{ program.duration }} semaines
-            </small>
-            <small class="text-muted d-block mb-1">
-              <i class="bi bi-people me-1"></i>Clients: {{ program.clients }}
-            </small>
-            <small class="text-muted d-block">
-              <i class="bi bi-activity me-1"></i>Discipline: {{ program.discipline }}
-            </small>
+          <div class="dropdown">
+            <button class="btn-menu" type="button" [id]="'dropdownMenuButton' + program.id" data-bs-toggle="dropdown">
+              <i class="bi bi-three-dots"></i>
+            </button>
+            <ul class="dropdown-menu" [attr.aria-labelledby]="'dropdownMenuButton' + program.id">
+              <li><a class="dropdown-item" (click)="modifierDonnees(program.id)"><i class="bi bi-pencil me-2"></i>Modifier</a></li>
+              <li><a class="dropdown-item text-danger" (click)="deleteProgram(program.id)"><i class="bi bi-trash me-2"></i>Supprimer</a></li>
+            </ul>
           </div>
         </div>
-        <div class="card-footer bg-white border-0">
-          <button class="btn btn-sm btn-outline-primary me-2" (click)="afficherDonnees(program.id)">
-            <i class="bi bi-eye"></i>
-          </button>
-          <button class="btn btn-sm btn-outline-secondary" (click)="modifierDonnees(program.id)">
-            <i class="bi bi-pencil"></i>
-          </button>
+      </div>
+      <p class="program-description">{{ program.description }}</p>
+      <div class="program-info">
+        <div class="info-item">
+          <i class="bi bi-calendar"></i>
+          <span><strong>Durée:</strong> {{ program.duration }} semaines</span>
         </div>
+        <div class="info-item">
+          <i class="bi bi-people"></i>
+          <span><strong>Clients:</strong> {{ program.clients }}</span>
+        </div>
+        <div class="info-item">
+          <i class="bi bi-activity"></i>
+          <span><strong>Discipline:</strong> {{ program.discipline }}</span>
+        </div>
+      </div>
+      <div class="program-actions">
+        <button class="btn-action btn-view" (click)="afficherDonnees(program.id)">
+          <i class="bi bi-eye me-2"></i>Voir
+        </button>
+        <button class="btn-action btn-edit" (click)="modifierDonnees(program.id)">
+          <i class="bi bi-pencil me-2"></i>Modifier
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="text-center mt-4" *ngIf="programs.length === 0">
-    <p class="text-muted">Aucun programme créé pour le moment</p>
-    <button class="btn btn-primary" (click)="ajouterDonnees()">
-      <i class="bi bi-plus-circle me-2"></i>Ajouter donnée
+  <div class="empty-state" *ngIf="programs.length === 0">
+    <div class="empty-icon">
+      <i class="bi bi-file-earmark-text"></i>
+    </div>
+    <h3>Aucun programme créé</h3>
+    <p class="text-muted">Commencez par créer votre premier programme d'entraînement</p>
+    <button class="btn-add-program" (click)="ajouterDonnees()">
+      <i class="bi bi-plus-circle me-2"></i>Créer un programme
     </button>
   </div>
 </div>

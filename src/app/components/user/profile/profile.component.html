@@ -1,61 +1,96 @@
-<div class="container-fluid py-4">
-  <div class="mb-4">
-    <h1 class="display-5 fw-bold mb-2">Mon profil</h1>
-    <p class="text-muted">Gérez vos informations personnelles</p>
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Mon profil</h1>
+        <p class="page-subtitle">Gérez vos informations personnelles</p>
+      </div>
+      <div class="header-icon">
+        <i class="bi bi-person-circle"></i>
+      </div>
+    </div>
   </div>
 
-  <div class="row g-4">
-    <div class="col-lg-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body text-center">
-          <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block mb-3">
-            <i class="bi bi-person fs-1 text-primary"></i>
+  <div class="profile-container">
+    <div class="profile-header-card">
+      <div class="profile-avatar-section">
+        <div class="avatar-wrapper">
+          <div class="profile-avatar">
+            <span *ngIf="user">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span>
           </div>
-          <h5 class="fw-bold mb-1" *ngIf="user">{{ user.firstName }} {{ user.lastName }}</h5>
-          <p class="text-muted mb-4">Membre</p>
-          <button class="btn btn-outline-primary w-100" (click)="changePhoto()">
-            <i class="bi bi-camera me-2"></i>Changer la photo
+          <button class="avatar-edit-btn" (click)="changePhoto()" title="Changer la photo">
+            <i class="bi bi-camera"></i>
           </button>
+        </div>
+        <div class="profile-name-section">
+          <h2 class="profile-name" *ngIf="user">{{ user.firstName }} {{ user.lastName }}</h2>
+          <span class="profile-role">Membre</span>
         </div>
       </div>
     </div>
 
-    <div class="col-lg-8">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 py-3">
-          <h5 class="mb-0 fw-bold">Informations personnelles</h5>
+    <div class="profile-content-card">
+      <div class="card-header-section">
+        <div class="header-icon">
+          <i class="bi bi-person-circle"></i>
         </div>
-        <div class="card-body" *ngIf="user">
-          <div class="row mb-3">
-            <div class="col-md-6 mb-3">
-              <label class="form-label text-muted">Prénom</label>
-              <p class="fw-bold mb-0">{{ user.firstName }}</p>
+        <h5 class="card-title">Informations personnelles</h5>
+      </div>
+      <div class="card-body-section" *ngIf="user">
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="bi bi-person"></i>
             </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label text-muted">Nom</label>
-              <p class="fw-bold mb-0">{{ user.lastName }}</p>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label text-muted">CIN</label>
-              <p class="fw-bold mb-0">{{ user.cin }}</p>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label text-muted">Téléphone</label>
-              <p class="fw-bold mb-0">{{ user.phone }}</p>
-            </div>
-            <div class="col-12 mb-3">
-              <label class="form-label text-muted">Email</label>
-              <p class="fw-bold mb-0">{{ user.email }}</p>
+            <div class="info-content">
+              <label class="info-label">Prénom</label>
+              <p class="info-value">{{ user.firstName }}</p>
             </div>
           </div>
-          <div class="mt-4">
-            <button class="btn btn-primary" (click)="editProfile()">
-              <i class="bi bi-pencil me-2"></i>Modifier le profil
-            </button>
-            <button class="btn btn-outline-secondary ms-2" (click)="changePassword()">
-              <i class="bi bi-key me-2"></i>Changer le mot de passe
-            </button>
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="info-content">
+              <label class="info-label">Nom</label>
+              <p class="info-value">{{ user.lastName }}</p>
+            </div>
           </div>
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="bi bi-card-text"></i>
+            </div>
+            <div class="info-content">
+              <label class="info-label">CIN</label>
+              <p class="info-value">{{ user.cin }}</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="bi bi-telephone"></i>
+            </div>
+            <div class="info-content">
+              <label class="info-label">Téléphone</label>
+              <p class="info-value">{{ user.phone }}</p>
+            </div>
+          </div>
+          <div class="info-item full-width">
+            <div class="info-icon">
+              <i class="bi bi-envelope"></i>
+            </div>
+            <div class="info-content">
+              <label class="info-label">Email</label>
+              <p class="info-value">{{ user.email }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <button class="btn-primary-action" (click)="editProfile()">
+            <i class="bi bi-pencil me-2"></i>Modifier le profil
+          </button>
+          <button class="btn-secondary-action" (click)="changePassword()">
+            <i class="bi bi-key me-2"></i>Changer le mot de passe
+          </button>
         </div>
       </div>
     </div>

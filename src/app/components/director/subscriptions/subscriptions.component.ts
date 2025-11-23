@@ -34,7 +34,7 @@ export class DirectorSubscriptionsComponent implements OnInit {
           <p><strong>Numéro:</strong> ${sub.subscriptionNumber}</p>
           <p><strong>Type:</strong> ${sub.type}</p>
           <p><strong>Discipline:</strong> ${sub.discipline}</p>
-          <p><strong>Prix:</strong> ${sub.price} MAD</p>
+          <p><strong>Prix:</strong> ${sub.price} TND</p>
           <p><strong>Date début:</strong> ${new Date(sub.startDate).toLocaleDateString('fr-FR')}</p>
           <p><strong>Date fin:</strong> ${new Date(sub.endDate).toLocaleDateString('fr-FR')}</p>
           <p><strong>Durée:</strong> ${sub.duration} mois</p>
@@ -73,7 +73,7 @@ export class DirectorSubscriptionsComponent implements OnInit {
             <option value="Autre" ${sub.discipline === 'Autre' ? 'selected' : ''}>Autre</option>
           </select>
           
-          <label style="display: block; margin-top: 10px; margin-bottom: 5px; font-weight: bold;">Prix (MAD)</label>
+          <label style="display: block; margin-top: 10px; margin-bottom: 5px; font-weight: bold;">Prix (TND)</label>
           <input id="swal-price" type="number" class="swal2-input" value="${sub.price}" placeholder="Prix">
           
           <label style="display: block; margin-top: 10px; margin-bottom: 5px; font-weight: bold;">Date début</label>
@@ -142,7 +142,7 @@ export class DirectorSubscriptionsComponent implements OnInit {
             <option value="Autre">Autre</option>
           </select>
           
-          <label style="display: block; margin-top: 10px; margin-bottom: 5px; font-weight: bold;">Prix (MAD)</label>
+          <label style="display: block; margin-top: 10px; margin-bottom: 5px; font-weight: bold;">Prix (TND)</label>
           <input id="swal-price" type="number" class="swal2-input" placeholder="Prix">
           
           <label style="display: block; margin-top: 10px; margin-bottom: 5px; font-weight: bold;">Date début</label>

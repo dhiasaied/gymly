@@ -1,78 +1,81 @@
-<div class="container-fluid py-4">
-  <div class="mb-4">
-    <h1 class="display-5 fw-bold mb-2">Bienvenue, {{ coach?.firstName }} {{ coach?.lastName }}</h1>
-    <p class="text-muted">Vue d'ensemble de vos activités</p>
+<div class="dashboard-wrapper">
+  <div class="page-header">
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <h1 class="welcome-title">Bienvenue, {{ coach?.firstName }} {{ coach?.lastName }}</h1>
+        <p class="welcome-subtitle">Vue d'ensemble de vos activités</p>
+      </div>
+      <div class="welcome-icon">
+        <i class="bi bi-person-badge"></i>
+      </div>
+    </div>
   </div>
 
-  <div class="row g-4 mb-4">
-    <div class="col-md-6 col-lg-3">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <div class="flex-shrink-0">
-              <div class="bg-primary bg-opacity-10 rounded-circle p-3">
-                <i class="bi bi-calendar-check fs-3 text-primary"></i>
-              </div>
-            </div>
-            <div class="flex-grow-1 ms-3">
-              <h6 class="text-muted mb-1">Séances à venir</h6>
-              <h3 class="mb-0 fw-bold">{{ sessions.length }}</h3>
-            </div>
-          </div>
+  <div class="stats-grid">
+    <div class="stat-card stat-primary">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-calendar-check"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Séances à venir</div>
+        <div class="stat-value">{{ sessions.length }}</div>
+        <div class="stat-trend">
+          <i class="bi bi-arrow-up"></i>
+          <span>Cette semaine</span>
         </div>
       </div>
     </div>
 
-    <div class="col-md-6 col-lg-3">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <div class="flex-shrink-0">
-              <div class="bg-success bg-opacity-10 rounded-circle p-3">
-                <i class="bi bi-people fs-3 text-success"></i>
-              </div>
-            </div>
-            <div class="flex-grow-1 ms-3">
-              <h6 class="text-muted mb-1">Mes clients</h6>
-              <h3 class="mb-0 fw-bold">0</h3>
-            </div>
-          </div>
+    <div class="stat-card stat-success">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-people"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Mes clients</div>
+        <div class="stat-value">5</div>
+        <div class="stat-trend">
+          <i class="bi bi-check-circle"></i>
+          <span>Tous actifs</span>
         </div>
       </div>
     </div>
 
-    <div class="col-md-6 col-lg-3">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <div class="flex-shrink-0">
-              <div class="bg-info bg-opacity-10 rounded-circle p-3">
-                <i class="bi bi-file-earmark-text fs-3 text-info"></i>
-              </div>
-            </div>
-            <div class="flex-grow-1 ms-3">
-              <h6 class="text-muted mb-1">Programmes actifs</h6>
-              <h3 class="mb-0 fw-bold">0</h3>
-            </div>
-          </div>
+    <div class="stat-card stat-info">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-file-earmark-text"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Programmes actifs</div>
+        <div class="stat-value">2</div>
+        <div class="stat-trend">
+          <i class="bi bi-graph-up"></i>
+          <span>En cours</span>
         </div>
       </div>
     </div>
 
-    <div class="col-md-6 col-lg-3">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body">
-          <div class="d-flex align-items-center">
-            <div class="flex-shrink-0">
-              <div class="bg-warning bg-opacity-10 rounded-circle p-3">
-                <i class="bi bi-chat-dots fs-3 text-warning"></i>
-              </div>
-            </div>
-            <div class="flex-grow-1 ms-3">
-              <h6 class="text-muted mb-1">Messages</h6>
-              <h3 class="mb-0 fw-bold">0</h3>
-            </div>
-          </div>
+    <div class="stat-card stat-warning">
+      <div class="stat-icon-wrapper">
+        <div class="stat-icon">
+          <i class="bi bi-chat-dots"></i>
+        </div>
+        <div class="stat-decoration"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Messages</div>
+        <div class="stat-value">6</div>
+        <div class="stat-trend">
+          <i class="bi bi-envelope"></i>
+          <span>Non lus</span>
         </div>
       </div>
     </div>
@@ -80,47 +83,73 @@
 
   <div class="row g-4">
     <div class="col-lg-8">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 py-3">
+      <div class="dashboard-card">
+        <div class="card-header-custom">
           <h5 class="mb-0 fw-bold">Prochaines séances</h5>
         </div>
-        <div class="card-body">
-          <div *ngFor="let session of sessions" class="border-bottom pb-3 mb-3">
-            <div class="d-flex justify-content-between align-items-start">
-              <div>
-                <h6 class="fw-bold mb-1">{{ session.discipline }}</h6>
-                <p class="text-muted mb-1 small">
-                  <i class="bi bi-calendar me-1"></i>{{ session.date | date:'short' }}
-                </p>
-                <p class="text-muted mb-0 small">
-                  <i class="bi bi-clock me-1"></i>{{ session.startTime }} - {{ session.endTime }}
-                </p>
+        <div class="card-body-custom">
+          <div *ngFor="let session of sessions" class="session-item">
+            <div class="session-content">
+              <div class="session-icon-wrapper">
+                <div class="session-icon" [class.private]="session.type === 'private'" [class.group]="session.type === 'group'">
+                  <i class="bi bi-calendar-event"></i>
+                </div>
               </div>
-              <span class="badge bg-primary">{{ session.type }}</span>
+              <div class="session-details">
+                <h6 class="session-discipline">{{ session.discipline }}</h6>
+                <div class="session-info">
+                  <div class="info-row">
+                    <i class="bi bi-calendar"></i>
+                    <span>{{ session.date | date:'fullDate' }}</span>
+                  </div>
+                  <div class="info-row">
+                    <i class="bi bi-clock"></i>
+                    <span>{{ session.startTime }} - {{ session.endTime }}</span>
+                  </div>
+                  <div class="info-row" *ngIf="session.userName">
+                    <i class="bi bi-person"></i>
+                    <span>{{ session.userName }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="session-badge">
+                <span class="type-badge" [class.private]="session.type === 'private'" [class.group]="session.type === 'group'">
+                  {{ session.type === 'private' ? 'Privé' : 'Groupe' }}
+                </span>
+              </div>
             </div>
           </div>
-          <p *ngIf="sessions.length === 0" class="text-muted text-center py-3">Aucune séance à venir</p>
+          <div *ngIf="sessions.length === 0" class="no-sessions">
+            <div class="no-sessions-icon">
+              <i class="bi bi-calendar-x"></i>
+            </div>
+            <p>Aucune séance à venir</p>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="col-lg-4">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 py-3">
+      <div class="dashboard-card">
+        <div class="card-header-custom">
           <h5 class="mb-0 fw-bold">Actions rapides</h5>
         </div>
-        <div class="card-body">
-          <a routerLink="/coach/sessions" class="btn btn-outline-primary w-100 mb-2">
-            <i class="bi bi-calendar-check me-2"></i>Mes séances
+        <div class="card-body-custom">
+          <a routerLink="/coach/sessions" class="quick-action-btn primary">
+            <i class="bi bi-calendar-check"></i>
+            <span>Mes séances</span>
           </a>
-          <a routerLink="/coach/clients" class="btn btn-outline-success w-100 mb-2">
-            <i class="bi bi-people me-2"></i>Mes clients
+          <a routerLink="/coach/clients" class="quick-action-btn success">
+            <i class="bi bi-people"></i>
+            <span>Mes clients</span>
           </a>
-          <a routerLink="/coach/programs" class="btn btn-outline-info w-100 mb-2">
-            <i class="bi bi-file-earmark-text me-2"></i>Programmes
+          <a routerLink="/coach/programs" class="quick-action-btn info">
+            <i class="bi bi-file-earmark-text"></i>
+            <span>Programmes</span>
           </a>
-          <a routerLink="/coach/availability" class="btn btn-outline-warning w-100">
-            <i class="bi bi-clock me-2"></i>Disponibilités
+          <a routerLink="/coach/availability" class="quick-action-btn warning">
+            <i class="bi bi-clock"></i>
+            <span>Disponibilités</span>
           </a>
         </div>
       </div>

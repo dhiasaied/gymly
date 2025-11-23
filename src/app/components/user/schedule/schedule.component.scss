@@ -1,43 +1,94 @@
 @import 'styles/variables.scss';
 
-.page-container {
+.page-wrapper {
   max-width: 1400px;
   margin: 0 auto;
+  padding: 2rem;
 }
 
 .page-header {
   margin-bottom: 2.5rem;
 
-  h1 {
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.02em;
-  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    background: var(--bg-primary);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
 
-  p {
-    color: var(--text-secondary);
-    font-size: 1.125rem;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--primary-color);
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .page-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.125rem;
+      margin: 0;
+    }
+
+    .view-toggle {
+      display: flex;
+      gap: 0.5rem;
+
+      .btn-view {
+        padding: 0.75rem 1.5rem;
+        border: 2px solid var(--border-color);
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        border-radius: var(--radius-lg);
+        font-weight: 600;
+        transition: all 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+          border-color: var(--primary-color);
+          color: var(--primary-color);
+        }
+
+        &.active {
+          background: var(--primary-color);
+          color: #ffffff;
+          border-color: var(--primary-color);
+        }
+      }
+    }
   }
 }
 
-.sessions-list {
+.sessions-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+  gap: 1.5rem;
 }
 
 .session-card {
   background: var(--bg-primary);
-  padding: 2rem;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
   border: 2px solid var(--border-color);
-  transition: all var(--transition-base);
-  position: relative;
   overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
 
   &::before {
     content: '';
@@ -45,14 +96,14 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 4px;
+    height: 5px;
     background: var(--primary-color);
     transform: scaleX(0);
-    transition: transform var(--transition-base);
+    transition: transform 0.3s ease;
   }
 
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     box-shadow: var(--shadow-xl);
     border-color: var(--primary-color);
 
@@ -62,46 +113,161 @@
   }
 
   .session-header {
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-bottom: 2px solid var(--border-color);
     display: flex;
     justify-content: space-between;
-    align-items: start;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 2px solid var(--border-color);
+    align-items: center;
 
-    h3 {
-      font-size: 1.5rem;
+    .session-discipline {
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--text-primary);
       margin: 0;
     }
 
-    .time-badge {
-      padding: 0.5rem 1rem;
-      background: var(--primary-color);
-      color: var(--text-inverse);
-      border-radius: var(--radius-full);
-      font-size: 0.875rem;
+    .session-type-badge {
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
       font-weight: 600;
+      color: #ffffff;
+
+      &.private {
+        background: #0d6efd;
+      }
+
+      &.group {
+        background: #28a745;
+      }
     }
   }
 
-  .session-details {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  .session-body {
+    padding: 1.5rem;
+    flex: 1;
 
-    .detail-item {
+    .session-info-item {
       display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      color: var(--text-secondary);
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      transition: all 0.2s ease;
 
-      i {
-        color: var(--primary-color);
-        width: 20px;
+      &:hover {
+        background: #e9ecef;
+        transform: translateX(4px);
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .info-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #0d6efd;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+
+      .info-content {
+        flex: 1;
+
+        .info-label {
+          font-size: 0.75rem;
+          color: #6c757d;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          font-weight: 600;
+          margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+          font-size: 0.95rem;
+          font-weight: 600;
+          color: #1a1a1a;
+        }
       }
     }
+  }
+
+  .session-footer {
+    padding: 1.5rem;
+    border-top: 2px solid var(--border-color);
+    background: #f8f9fa;
+
+    .btn-book,
+    .btn-booked {
+      width: 100%;
+      padding: 0.875rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-book {
+      background: #0d6efd;
+      color: #ffffff;
+
+      &:hover {
+        background: #0b5ed7;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+      }
+    }
+
+    .btn-booked {
+      background: #28a745;
+      color: #ffffff;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+
+  .empty-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 2rem;
+    background: #f8f9fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: #adb5bd;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
   }
 }
 
